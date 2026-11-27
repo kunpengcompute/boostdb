@@ -1,5 +1,7 @@
 # MySQL并行查询优化 特性指南
 
+本文档介绍MySQL并行查询优化特性，通过Patch补丁包实现并行读取数据、以多核多线程执行SQL语句加速查询，适用于OLAP在线分析处理场景下需先应用Patch再编译安装MySQL的用户。
+
 ## 介绍<a name="ZH-CN_TOPIC_0000002518704730"></a>
 
 ### 应用场景<a name="ZH-CN_TOPIC_0000002518544830"></a>
@@ -17,7 +19,7 @@ MySQL并行查询优化方案，主要针对数据库的OLAP场景。OLAP场景�
 
 - 单表白名单：
 
-    ```bash
+    ```sql
     select {列名| Aggregate } from table where {=|>| < |>= |<= |like |between…and| in} group by {列名} having {列名}order by {列名| Aggregate } limit x
     ```
 
@@ -27,7 +29,7 @@ MySQL并行查询优化方案，主要针对数据库的OLAP场景。OLAP场景�
 
 - 多表白名单：
 
-    ```bash
+    ```sql
     select {列名| Aggregate } from table1 table2 …  where {=|>| < |>= |<= |like |between…and| in} group by {列名} having {列名}order by {列名} limit x
     ```
 
@@ -59,21 +61,23 @@ MySQL并行查询优化支持MySQL 8.0.20版本和MySQL 8.0.25版本，建议关
 
     为解决第一次分区的负载不均衡问题，将对第4个分区进行第二次分区。第二次分区后，可以获得多个更小数据量的块，这样可以使每个线程的扫描数据更加均衡。
 
-    **图 1** 表的切分逻辑<a name="fig14723134494516"></a><a id="表的切分逻辑"></a><br>
-    ![](figures/表的切分逻辑.png "表的切分逻辑")
+    **图 1** 表的切分逻辑<a name="fig14723134494516"></a><a id="表的切分逻辑"></a>
+
+    ![B+tree表数据两次分区切分示意：按根节点分支划分扫描分区，再对负载不均衡的分区二次切分](figures/表的切分逻辑.png "表的切分逻辑")
 
 - 执行计划改造
 
     MySQL的执行计划是一棵左深树，在并行执行之前，MySQL使用一个线程递归来执行这棵左深树，然后将join结果进行sort或者aggregation。并行的目标就是使用多个线程来并行执行这棵执行计划树。将第一张non-const primary表进行拆分，每个线程的执行计划与原执行计划完全相同，只是第一张表只是该表的一部分，这样一来，每个线程就执行了一部分的执行计划，这些线程称为worker线程。执行完后，将结果交给leader汇总，然后再执行sort、aggregation或者直接发给客户端。
 
-    **图 2** 执行计划改造<a name="fig17701652134517"></a><a id="执行计划改造"></a><br>
-    ![](figures/执行计划改造.png "执行计划改造")
+    **图 2** 执行计划改造<a name="fig17701652134517"></a><a id="执行计划改造"></a>
+
+    ![左深树执行计划改造示意：第一张non-const表按worker线程拆分，各线程执行原计划后由leader汇总结果](figures/执行计划改造.png "执行计划改造")
 
 #### 关键函数流程<a name="ZH-CN_TOPIC_0000002518544826"></a>
 
 在并行框架中，分为leader线程和worker线程。
 
-![](figures/zh_cn_image_0000002550184567.png)
+![leader线程执行流程示意：make_pq_leader_plan生成执行计划后，经Init切分表分片、Read取数、End收尾](figures/zh_cn_image_0000002550184567.png)
 
 leader线程的make\_pq\_leader\_plan函数负责判断语句是否可以并行、根据原始的执行计划生成leader自己的执行计划，然后调用ParallelScanIterator这个迭代器去执行。
 
@@ -89,7 +93,7 @@ leader线程的make\_pq\_leader\_plan函数负责判断语句是否可以并行�
 
     End操作是迭代器的最后收尾操作，比如释放内存、返回读取数据的状态等。
 
-![](figures/zh_cn_image_0000002518704736.png)
+![worker线程执行流程示意：make_pq_worker_plan生成计划并替换并行迭代器，从InnoDB取数后发送至消息队列](figures/zh_cn_image_0000002518704736.png)
 
 worker线程是由leader线程来启动创建的，根据并行度参数来控制启动多少个worker线程，worker线程会先调用make\_pq\_worker\_plan生成自己的执行计划，在这个过程中，会把原来执行计划中可以替换的一个迭代器替换为并行的迭代器PQblockScanlterator。然后调用PQblockScanIterator的read函数，该函数调用与innodb存储引擎的交互接口，从innodb中获取数据，最后调用send\_data函数，把数据发送到消息队列中，供给leader线程取用。
 
@@ -103,8 +107,8 @@ worker线程是由leader线程来启动创建的，根据并行度参数来控�
 
     |版本|下载地址|
     |--|--|
-    |MySQL 8.0.20|[获取链接](https://github.com/mysql/mysql-server/archive/mysql-8.0.20.tar.gz)|
-    |MySQL 8.0.25|[获取链接](https://github.com/mysql/mysql-server/archive/mysql-8.0.25.tar.gz)|
+    |MySQL 8.0.20|[MySQL 8.0.20源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.20.tar.gz)|
+    |MySQL 8.0.25|[ySQL 8.0.25源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.25.tar.gz)|
 
     ![](public_sys-resources/icon_notice.gif) **须知：**
     从Github下载的代码没有包含boost文件夹，您可以从MySQL官网下载含有boost的源码并从中获取boost文件夹。在编译时需要用到该boost文件夹的路径。
@@ -224,7 +228,7 @@ worker线程是由leader线程来启动创建的，根据并行度参数来控�
 
 从测试数据来看，采用MySQL并行查询优化特性后可以提高并行度，查询性能可以提升1倍以上（性能提升与并行度有关）。
 
-![](figures/zh_cn_image_0000002518544832.png)
+![TPC-H测试下启用并行查询前后的查询性能对比，启用后性能明显提升，提升幅度与并行度有关](figures/zh_cn_image_0000002518544832.png)
 
 ## 与串行结果可能不兼容说明<a name="ZH-CN_TOPIC_0000002518704732"></a>
 
@@ -277,9 +281,9 @@ MySQL并行查询优化应用场景常见问题如[**表 1** MySQL并行查询�
 
 ## 修订记录<a name="ZH-CN_TOPIC_0000002550144561"></a>
 
-|发布日期|修订记录|
-|--|--|
-|2024-11-28|第四次正式发布。新增[FAQ](#ZH-CN_TOPIC_0000002518704728)，新增MySQL并行查询优化应用场景常见问题。|
-|2023-07-04|第三次正式发布。新增[使用约束](#ZH-CN_TOPIC_0000002550184563)。|
-|2022-07-07|第二次正式发布。新增适配MySQL 8.0.25版本。|
-|2021-03-30|第一次正式发布。|
+|文档版本|发布日期|修改说明
+|--|--|--|
+|04|2024-11-28|第四次正式发布。新增[FAQ](#ZH-CN_TOPIC_0000002518704728)，新增MySQL并行查询优化应用场景常见问题。|
+|03|2023-07-04|第三次正式发布。新增[使用约束](#ZH-CN_TOPIC_0000002550184563)。|
+|02|2022-07-07|第二次正式发布。新增适配MySQL 8.0.25版本。|
+|01|2021-03-30|第一次正式发布。|

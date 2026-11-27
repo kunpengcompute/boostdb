@@ -150,3 +150,9 @@ echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
 ![配置ASLR后查看/proc/sys/kernel/randomize_va_space取值的命令回显，取值为2表示完全随机化](figures/zh_cn_image_0000002518697736.png)
+
+## 修订记录
+
+|文档版本 | 发布日期 | 修改说明 |
+| --------| -------- | -------- |
+|01| 2025-12-30 | 第一次正式发布。 |
