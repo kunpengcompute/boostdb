@@ -1,19 +1,22 @@
 # MySQL其他特性
 
+本文档介绍MySQL的hash\_table\_locks优化、undo\_spaces\_lock优化和线程计数器优化3个特性，涵盖各特性的原理介绍、使用说明、编译安装方法与新增系统变量说明，适用于需要缓解锁竞争热点、提升MySQL高并发业务性能的用户。
+
 ## hash\_table\_locks优化<a name="ZH-CN_TOPIC_0000002550145295"></a>
 
 ### 原理介绍<a name="ZH-CN_TOPIC_0000002518545550"></a>
 
 高吞吐量下，可观察到MySQL中Buf\_fetch\_normal::get引起的rw\_lock\_s\_lock\_func热点，关键调用路径为buf\_page\_get\_gen-\>Buf\_fetch::single\_page-\>Buf\_fetch\_normal::get。Buf\_fetch\_normal::get的功能，是获取目标数据页的位于buffer pool中的数据块指针，即通过（space\_id，page\_no）查询获得buf\_block\_t\*，从而读写页内容。这个映射关系由一个哈希表维护，称为page\_hash，由hash\_table\_locks保护。rw\_lock\_s\_lock\_func热点即来自该hash\_table\_locks的加读锁操作。
 
-![](figures/420.png)
+![perf观测到的hash_table_locks加读锁热点rw_lock_s_lock_func占比截图](figures/420.png)
 
 将竞争激烈的锁对象进行分片，是常见的优化手段。MySQL源码中，已经通过分片来优化hash\_table\_locks，分片数量由srv\_n\_page\_hash\_locks控制，硬编码为16。
 
-![](figures/421.png)
+![hash_table_locks按srv_n_page_hash_locks分片为16个的源码示意](figures/421.png)
 
-**图 1** hash\_table\_locks优化前后对比<a name="fig7931121184316"></a><a id="hash\_table\_locks优化前后对比"></a><br>
-![](figures/hash_table_locks优化前后对比.png "hash_table_locks优化前后对比")
+**图 1** hash\_table\_locks优化前后对比<a name="fig7931121184316"></a><a id="hash\_table\_locks优化前后对比"></a>
+
+![hash_table_locks优化前后加锁竞争情况对比，优化后锁竞争明显减少](figures/hash_table_locks优化前后对比.png "hash_table_locks优化前后对比")
 
 ### 使用说明<a name="ZH-CN_TOPIC_0000002550145293"></a>
 
@@ -75,9 +78,9 @@ MySQL hash\_table\_locks优化特性以Patch补丁文件形式提供，该补丁
 
 本特性增加静态系统变量page\_hash\_locks，从而允许用户按需配置hash\_table\_locks分片的数量。page\_hash\_locks的最大值不超过1048576，默认值为16。通过增加page\_hash\_locks的值，可以有效地缓解hash\_table\_locks热点问题，但同时会消耗更多的内存。建议不要超过1024。
 
-![](figures/422.png)
+![在MySQL配置文件中设置静态系统变量page_hash_locks的示例](figures/422.png)
 
-![](figures/423.png)
+![通过启动参数或运行时方式设置page_hash_locks系统变量的示例](figures/423.png)
 
 ## undo\_spaces\_lock优化<a name="ZH-CN_TOPIC_0000002550145291"></a>
 
@@ -85,7 +88,7 @@ MySQL hash\_table\_locks优化特性以Patch补丁文件形式提供，该补丁
 
 当MySQL中发生undo tablespace truncation，且目标undo tablespace已较大时，undo\_spaces\_lock这个读写锁会出现显著的竞争，如下所示。
 
-![](figures/424.png)
+![perf采集到的undo_spaces_lock读写锁竞争热点截图](figures/424.png)
 
 undo\_spaces\_lock保护以下数据的并发访问。
 
@@ -95,15 +98,17 @@ undo\_spaces\_lock保护以下数据的并发访问。
 
 purge coordinator线程持undo\_spaces\_lock写锁期间，DML前台线程阻塞，体现为这段时间的系统吞吐量下降。
 
-分析临界区代码发现，purge coordinator线程池持锁是为了保护undo:: space\_id\_bank和undo truncation log，并不会修改undo:: spaces::m\_spaces；DML前台线程持锁是为了保证查询undo:: spaces::m\_spaces时其不被修改，两类线程逻辑本身并无冲突。
+分析临界区代码发现，purge coordinator线程持锁是为了保护undo::space\_id\_bank和undo truncation log，并不会修改undo::spaces::m\_spaces；DML前台线程持锁是为了保证查询undo::spaces::m\_spaces时其不被修改，两类线程逻辑本身并无冲突。
 
 本特性的优化思路是，在purge coordinator获得undo\_spaces\_lock写锁后，undo tablespaces生成快照；后续DML前台线程无需持有undo\_spaces\_lock读锁，直接查询undo tablespaces快照。purge coordinator线程和DML前台线程之间，通过粒度更小的原子操作进行同步。
 
-**图 1** undo\_spaces\_lock优化前<a name="fig1387917546443"></a><a id="undo\_spaces\_lock优化前"></a><br>
-![](figures/undo_spaces_lock优化前.png "undo_spaces_lock优化前")
+**图 1** undo\_spaces\_lock优化前<a name="fig1387917546443"></a><a id="undo\_spaces\_lock优化前"></a>
 
-**图 2** undo\_spaces\_lock优化后<a name="fig22511022114512"></a><a id="undo\_spaces\_lock优化后"></a><br>
-![](figures/undo_spaces_lock优化后.png "undo_spaces_lock优化后")
+![undo_spaces_lock优化前purge coordinator持写锁阻塞DML前台线程的示意](figures/undo_spaces_lock优化前.png "undo_spaces_lock优化前")
+
+**图 2** undo\_spaces\_lock优化后<a name="fig22511022114512"></a><a id="undo\_spaces\_lock优化后"></a>
+
+![undo_spaces_lock优化后DML前台线程直接查询undo tablespace快照的示意](figures/undo_spaces_lock优化后.png "undo_spaces_lock优化后")
 
 ### 使用说明<a name="ZH-CN_TOPIC_0000002518545546"></a>
 
@@ -132,14 +137,7 @@ MySQL undo\_spaces\_lock优化特性以Patch补丁文件形式提供，该补丁
     cd mysql-8.0.20
     ```
 
-2. 解压源码包并进入MySQL源码目录。
-
-    ```bash
-    tar -zxvf mysql-boost-8.0.20.tar.gz
-    cd mysql-8.0.20
-    ```
-
-3. 在源码根目录，使用git初始化命令来建立git管理信息。
+2. 在源码根目录，使用git初始化命令来建立git管理信息。
 
     ```bash
     git init
@@ -161,7 +159,7 @@ MySQL undo\_spaces\_lock优化特性以Patch补丁文件形式提供，该补丁
     > git config user.name "123"
     >    ```
 
-4. 合入补丁。
+3. 合入补丁。
     - 如果本特性不和[MySQL NUMA调度优化](https://www.hikunpeng.com/document/detail/zh/boostdb/mysql/basic_computation_opt/docs/zh/mysql_numa_schedule_optimization_feature_guide.md)特性共同使用，则下载[undo\_spaces\_lock优化补丁文件](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/boostdb-patch-release-20260330.zip)，解压后将0001-UNDO-SPACES-LOCK-OPT.patch补丁文件放到MySQL源码的根目录，执行以下命令生效补丁。
 
         ```bash
@@ -180,7 +178,7 @@ MySQL undo\_spaces\_lock优化特性以Patch补丁文件形式提供，该补丁
 
         如果没有回显报错信息，则补丁应用成功。
 
-5. 根据正常的编译安装MySQL源码的操作步骤进行MySQL的编译安装。详细信息请参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》。
+4. 根据正常的编译安装MySQL源码的操作步骤进行MySQL的编译安装。详细信息请参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》。
 
 **新增系统变量<a name="section164621432154011" id="section164621432154011"></a>**
 
@@ -211,26 +209,31 @@ innodb\_undo\_spaces\_snapshot\_tickets用于控制单次undo tablespace truncat
 
 当MySQL进行sysbench select point性能测试时，服务端CPU利用率接近100%，通过perf top工具可以观察到mysqld的dispatch\_command函数是明显的热点函数，占比超过20%，使用工具进一步解析dispatch\_command，观察到两处原子变量加减操作占比极高，占比各超过40%，存在显著的竞争，是明显的瓶颈点，如[**图 1** mysqld的热点函数](#mysqld的热点函数)\~[**图 3** 热点函数dispatch\_command瓶颈点二](#热点函数dispatch_command瓶颈点二)所示。
 
-**图 1** mysqld的热点函数<a name="fig6544941161514"></a><a id="mysqld的热点函数"></a><br>
-![](figures/mysqld的热点函数.png "mysqld的热点函数")
+**图 1** mysqld的热点函数<a name="fig6544941161514"></a><a id="mysqld的热点函数"></a>
 
-**图 2** 热点函数dispatch\_command瓶颈点一<a name="fig1858521141619"></a><a id="热点函数dispatch\_command瓶颈点一"></a><br>
-![](figures/热点函数dispatch_command瓶颈点一.png "热点函数dispatch_command瓶颈点一")
+![perf top中mysqld的dispatch_command热点函数占比截图](figures/mysqld的热点函数.png "mysqld的热点函数")
 
-**图 3** 热点函数dispatch\_command瓶颈点二<a name="fig12699201251719"></a><a id="热点函数dispatch_command瓶颈点二"></a><br>
-![](figures/热点函数dispatch_command瓶颈点二.png "热点函数dispatch_command瓶颈点二")
+**图 2** 热点函数dispatch\_command瓶颈点一<a name="fig1858521141619"></a><a id="热点函数dispatch\_command瓶颈点一"></a>
+
+![dispatch_command中原子变量自增操作占比过高的瓶颈点截图](figures/热点函数dispatch_command瓶颈点一.png "热点函数dispatch_command瓶颈点一")
+
+**图 3** 热点函数dispatch\_command瓶颈点二<a name="fig12699201251719"></a><a id="热点函数dispatch_command瓶颈点二"></a>
+
+![dispatch_command中同一原子变量自减操作占比过高的瓶颈点截图](figures/热点函数dispatch_command瓶颈点二.png "热点函数dispatch_command瓶颈点二")
 
 **优化原理介绍<a name="section137419344219"></a>**
 
 瓶颈点代码行，第一处是对一个原子变量进行自增操作，第二处是对同一个原子变量进行自减操作，大量对同一个原子变量的操作产生明显的竞争，是这两行代码成为瓶颈点的主要原因。分析相关代码，发现两处代码属于running线程计数统计和查询功能模块的一部分，该功能模块具有执行SQL语句时加减running线程计数，提供查询running线程计数接口的功能，主要流程如[**图 4** 线程计数器主要流程](#线程计数器主要流程)所示。
 
-**图 4** 线程计数器主要流程<a name="fig6980603194"></a><a id="线程计数器主要流程"></a><br>
-![](figures/线程计数器主要流程.png "线程计数器主要流程")
+**图 4** 线程计数器主要流程<a name="fig6980603194"></a><a id="线程计数器主要流程"></a>
+
+![running线程计数在执行SQL语句时加减、查询时直接返回原子变量的流程](figures/线程计数器主要流程.png "线程计数器主要流程")
 
 初始的running线程计数统计和查询流程在执行SQL语句过程中加减running线程计数，查询时直接返回原子变量，业务性能受到了影响。优化通过删除执行SQL语句时加减running线程计数的操作，把统计running线程计数放到查询流程，实现了业务性能的提升，相当于牺牲了查询性能获得了业务性能，优化流程如[**图 5** 线程计数器优化流程](#线程计数器优化流程)所示。
 
-**图 5** 线程计数器优化流程<a name="fig83633022119"></a><a id="线程计数器优化流程"></a><br>
-![](figures/线程计数器优化流程.png "线程计数器优化流程")
+**图 5** 线程计数器优化流程<a name="fig83633022119"></a><a id="线程计数器优化流程"></a>
+
+![优化后将running计数统计移至查询流程、牺牲查询性能换取业务性能的流程](figures/线程计数器优化流程.png "线程计数器优化流程")
 
 ### 使用说明<a name="ZH-CN_TOPIC_0000002518705456"></a>
 
@@ -284,7 +287,7 @@ MySQL线程计数器优化特性以Patch补丁文件形式提供，该补丁基�
 
     如下所示新增了一个0001-THREAD\_COUNTER\_OPT.patch文件。
 
-    ```text
+    ```output
     On branch master
     Untracked files:
       (use "git add <file>..." to include in what will be committed)
@@ -315,8 +318,8 @@ MySQL线程计数器优化特性以Patch补丁文件形式提供，该补丁基�
 
 ## 修订记录<a name="ZH-CN_TOPIC_0000002518705458"></a>
 
-|发布日期|修订记录|
-|--|--|
-|2023-07-25|第三次正式发布。优化各特性的“使用说明”章节中的操作步骤表达。|
-|2021-12-30|第二次正式发布。新增[线程计数器优化](#ZH-CN_TOPIC_0000002550185301)。|
-|2020-07-13|第一次正式发布。|
+|文档版本|发布日期|修改说明|
+|--|--|--|
+|03|2023-07-25|第三次正式发布。优化各特性的“使用说明”章节中的操作步骤表达。|
+|02|2021-12-30|第二次正式发布。新增[线程计数器优化](#ZH-CN_TOPIC_0000002550185301)。|
+|01|2020-07-13|第一次正式发布。|
