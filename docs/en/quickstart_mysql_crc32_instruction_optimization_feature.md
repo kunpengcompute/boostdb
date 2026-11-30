@@ -1,6 +1,6 @@
 # Quick Start: MySQL CRC32 Instruction Optimization Feature
 
-<!-- md-trans-meta sourceCommit=0a3a7bcc08936318bbf4eef365fc44d1e73ebd9f translatedAt=2026-10-16T05:58:01.711Z pushedAt=2026-10-20T06:44:26.629Z nl=2 -->
+<!-- md-trans-meta sourceCommit=256aadb6e63593be8488109ad352ab76c652ad7b translatedAt=2026-11-10T02:07:05.893Z pushedAt=2026-11-11T06:21:11.821Z nl=2 -->
 
 This document describes the CRC32 instruction optimization feature in the Kunpeng BoostKit MySQL acceleration kit. This feature aims to replace the CRC32 software implementation with CRC32 hardware instructions of Kunpeng processors (such as Kunpeng 920 processors) to reduce calculation overhead, thereby improving MySQL performance on openEuler (by about 5% in sysbench write scenarios).
 
@@ -25,7 +25,7 @@ Before performing operations, ensure that the hardware and software meet the fol
 
 * Hardware: Kunpeng server (Kunpeng 920 processor).
 
-* OS: openEuler 20.03 LTS SP1 or openEuler 22.03 LTS SP1. The OS image can be obtained from the [openEuler official download page](https://www.openeuler.org/en/download/). (Download address for 20.03: [openEuler 20.03 LTS SP1](https://www.openeuler.openatom.cn/en/download/archive/detail/?version=openEuler%2020.03%20LTS%20SP1); download address for version 22.03: [openEuler 22.03 LTS SP1](https://www.openeuler.openatom.cn/en/download/archive/detail/?version=openEuler%2022.03%20LTS%20SP1))
+* OS: openEuler 20.03 LTS SP1 or openEuler 22.03 LTS SP1. The OS image can be obtained from the [openEuler official download page](https://www.openeuler.org/en/download/). (Download address for 20.03: [openEuler 20.03 LTS SP1](https://www.openeuler.openatom.cn/en/download/archive/detail/?version=openEuler%2020.03%20LTS%20SP1); download address for 22.03: [openEuler 22.03 LTS SP1](https://www.openeuler.openatom.cn/en/download/archive/detail/?version=openEuler%2022.03%20LTS%20SP1))
 
 Check the environment item by item according to the following table:
 
@@ -109,7 +109,13 @@ make -j 96 install
 
 >![NOTE](public_sys-resources/icon_note.gif) **NOTE:**
 >
-> The `-j 96` parameter fully utilizes multiple CPU cores to speed up compilation. The number following `-j` indicates the number of CPU cores, which can be checked using `cat /proc/cpuinfo | grep processor | wc -l`. This value should be less than or equal to the total number of CPU cores.
+> - cmake .. -DBUILD_CONFIG=mysql_release # Use the official MySQL release build configuration.
+> - DCMAKE_INSTALL_PREFIX=/usr/local/mysql # MySQL installation directory.
+> - DMYSQL_DATADIR=/data/mysql/data # Data file directory.
+> - DWITH_BOOST=… # Boost library path. 
+> - DCMAKE_C_FLAGS="-march=armv8-a+crc" and -DCMAKE_CXX_FLAGS="-march=armv8-a+crc" # Enable the CRC32 hardware instruction.
+> - make -j 96 # Parallel compilation, where 96 indicates the number of CPU cores.
+> - The `-j 96` parameter fully utilizes multiple CPU cores to speed up compilation. The number following `-j` indicates the number of CPU cores, which can be checked using `cat /proc/cpuinfo | grep processor | wc -l`. This value should be less than or equal to the total number of CPU cores.
 
 ### Installation Verification
 
@@ -213,7 +219,7 @@ Answer: This indicates that the current CPU does not support CRC32 hardware inst
 
 **Question: What should I do if executing `objdump -d /usr/local/mysql/bin/mysqld | grep crc32cb` produces no output after compilation and installation?**
 
-Answer: This indicates that the CRC32 instruction optimization feature has not been enabled successfully. Check the following: whether the patch has been applied successfully (check whether `storage/innobase/ut/crc32.cc` has been modified); whether the compilation was executed on the source code after the patch was applied. After confirmation, recompile and install MySQL.
+Answer: This indicates that the CRC32 instruction optimization feature has not been enabled successfully. Check the following: whether the patch has been applied successfully (check whether `storage/innobase/ut/crc32.cc` has been modified); whether the compilation was executed based on the patched source code. After confirmation, recompile and install MySQL.
 
 **Question: What should I do if running a Git command returns an error indicating that the command does not exist?**
 

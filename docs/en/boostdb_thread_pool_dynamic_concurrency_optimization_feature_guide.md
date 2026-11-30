@@ -1,6 +1,8 @@
 # Percona Thread Pool Dynamic Concurrency Scheduling Optimization Feature Guide
 
-<!-- md-trans-meta sourceCommit=a91d586ee1df326de1c60f476331c708ca42990d translatedAt=2026-09-16T06:56:56.354Z pushedAt=2026-09-16T09:30:03.320Z -->
+<!-- md-trans-meta sourceCommit=16ca89c9fc5d916bec3bf1bfe0db6ca18540d4a4 translatedAt=2026-11-10T02:06:28.612Z pushedAt=2026-11-11T02:33:02.883Z nl=2 -->
+
+This document introduces Percona thread pool dynamic concurrency scheduling optimization. It explains how this feature adjusts the thread pool concurrency quota based on process CPU usage and context switching frequency, and describes installation, parameter configuration, and status check methods on Kunpeng servers. This document is intended for database administrators who deploy Percona-Server on Kunpeng servers.
 
 ## Feature Description<a name="EN-US_TOPIC_0000002602100302"></a>
 
@@ -68,8 +70,8 @@ This document provides guidance based on specific environments. Before performin
 
 |Item|Name|How to Obtain|
 |--|--|--|
-|OS|openEuler 22.03 LTS SP4|[Link](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
-|Percona|Percona-Server|[8.0.43-34](./boostdb-percona-install.md)|
+|OS|openEuler 22.03 LTS SP4|[openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|Percona|Percona-Server|See [BoostDB-Percona Installation Guide](./boostdb-percona-install.md) to obtain the optimized Percona-Server 8.0.43-34.|
 
 ## Feature Installation and Usage<a name="EN-US_TOPIC_0000002602100306"></a>
 
@@ -83,7 +85,7 @@ The following uses Percona-Server 8.0.43-34 as an example to describe how to ins
 
 **Figure 1** sysbench write performance comparison before and after optimization<a name="sysbench_write_performance_comparison_before_and_after_optimization"></a><a id="fig937192253919"></a><br>
 
-![](figures/performance_compare_percona_thread_pool_dynamic_concurrency_scheduling.png "sysbench write performance comparison before and after optimization")
+![Bar chart comparing sysbench write-only performance before and after the optimization feature is enabled, showing a significantly improved throughput after optimization](figures/performance_compare_percona_thread_pool_dynamic_concurrency_scheduling.png  "sysbench write performance comparison before and after optimization")
 
 ## Configuring and Starting the Instance<a name="EN-US_TOPIC_0000002602100308"></a>
 
@@ -168,10 +170,11 @@ SET GLOBAL thread_pool_commit_burst_threads = OFF;
 Address space layout randomization (ASLR) is a security technology against buffer overflow. It randomizes the layout of linear areas such as heap, stack, and shared library mapping to make it difficult for attackers to predict target addresses and directly locate code, thereby preventing overflow attacks.
 
 ```bash
+# Set the ASLR level to 2 (full randomization), which requires root; after the execution, you can run cat /proc/sys/kernel/randomize_va_space to verify that the output is 2.
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/en-us_image_0000002518697736.png)
+![Hardening configuration example showing ASLR enabled by writing 2 to /proc/sys/kernel/randomize_va_space via echo](figures/en-us_image_0000002518697736.png)
 
 ## Change History
 

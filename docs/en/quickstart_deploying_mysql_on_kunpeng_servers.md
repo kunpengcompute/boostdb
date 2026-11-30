@@ -1,6 +1,6 @@
 # Quick Start: MySQL Porting
 
-<!-- md-trans-meta sourceCommit=0329bc1cbb5916e473f54b25de21737377ed72cb translatedAt=2026-10-16T05:58:07.145Z pushedAt=2026-10-20T06:44:24.527Z nl=2 -->
+<!-- md-trans-meta sourceCommit=3fd0b518af0463cfca0b75afaaea0a53550e06da translatedAt=2026-11-10T02:05:56.214Z pushedAt=2026-11-11T06:21:09.958Z nl=2 -->
 
 This document aims to help developers quickly complete the deployment and basic configuration of MySQL on Kunpeng Arm servers. It covers key steps such as obtaining software packages, configuring the compilation environment, performing the installation, and verifying the installation. It also provides quick-start scenarios for initializing and running a MySQL database and for creating a database and executing basic SQL operations, making it suitable for developers who need to quickly set up a test environment or a production foundation.
 
@@ -66,7 +66,7 @@ wget https://downloads.mysql.com/archives/get/p/23/file/mysql-boost-8.0.25.tar.g
     mkdir -p /data/mysql
     cd /data/mysql
     mkdir data tmp run log relaylog
-    chown -R mysql:mysql /data
+    chown -R mysql:mysql /data/mysql
     ```
 
     >![NOTE icon](public_sys-resources/icon_note.gif) **NOTE:**
@@ -175,7 +175,7 @@ This section describes how to modify the configuration file, set the environment
     ```
 
     >![NOTE icon](public_sys-resources/icon_note.gif) **NOTE:**
-    > Replace the file paths (including the software installation path `basedir`, the data path `datadir`, etc.) as required. `user=mysql` refers to the user at the OS level, that is, the user created in section 2.2.2. If performance tuning is required, see *Modifying Database Parameters* to modify the configuration parameters in `my.cnf`.
+    > Replace the file paths (including the software installation path `basedir`, the data path `datadir`, etc.) as required. `user=mysql` refers to the user at the OS layer, that is, the user created in section 2.2.2. If performance tuning is required, see [Modifying Database Parameters](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengdbstune_05_0017.html) to modify the configuration parameters in `my.cnf`.
 
 2. Configure the MySQL environment variable.
 
@@ -356,7 +356,7 @@ Answer: See [New CMake Version Does Not Take Effect After CMake Is Upgraded](htt
 
 Answer: See [CMake Command Execution Failure During MySQL Compilation and Installation](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0011.html) in the troubleshooting section.
 
-## 5. More Functions
+## More Functions
 
 For more scenarios of using MySQL on Kunpeng servers, see the following documents:
 
