@@ -108,7 +108,7 @@ worker线程是由leader线程来启动创建的，根据并行度参数来控�
     |版本|下载地址|
     |--|--|
     |MySQL 8.0.20|[MySQL 8.0.20源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.20.tar.gz)|
-    |MySQL 8.0.25|[ySQL 8.0.25源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.25.tar.gz)|
+    |MySQL 8.0.25|[MySQL 8.0.25源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.25.tar.gz)|
 
     ![](public_sys-resources/icon_notice.gif) **须知：**
     从Github下载的代码没有包含boost文件夹，您可以从MySQL官网下载含有boost的源码并从中获取boost文件夹。在编译时需要用到该boost文件夹的路径。
