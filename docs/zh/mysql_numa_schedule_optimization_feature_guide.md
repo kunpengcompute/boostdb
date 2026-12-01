@@ -1,5 +1,7 @@
 # MySQL NUMA调度优化 特性指南
 
+本文档介绍MySQL NUMA调度优化特性，说明该特性通过精细化调度MySQL前台线程和后台线程、按NUMA节点对CPU core(s)分组，减少NUMA节点间的远程访问开销以提升系统整体性能，适用于在鲲鹏服务器和openEuler操作系统上部署MySQL 8.0.20或8.0.25的用户。
+
 ## 特性描述<a name="ZH-CN_TOPIC_0000002550140085"></a>
 
 ### 简介<a name="ZH-CN_TOPIC_0000002550140083"></a>
@@ -16,12 +18,12 @@
 #### MySQL NUMA调度优化框架<a name="ZH-CN_TOPIC_0000002550180077"></a>
 
 **图 1** MySQL NUMA调度优化框架<a id="MySQL_NUMA调度优化框架"></a><br>
-![](figures/zh_cn_image_000000_mysql_numa_framework.png "MySQL_NUMA调度优化框架")
+![MySQL线程默认跨NUMA节点调度与按NUMA节点分组绑核调度优化后的架构对比，右侧调度方式减少远程访问开销](figures/zh_cn_image_000000_mysql_numa_framework.png "MySQL_NUMA调度优化框架")
 
 #### 运行流程<a name="ZH-CN_TOPIC_0000002518700242"></a>
 
 **图 2** 运行流程<a id="运行流程"></a><br>
-![](figures/zh_cn_image_000000_mysql_numa_flow.png "运行流程")
+![运行流程示意：按CPU core(s)配置前台与后台线程绑核参数后，由调度管理器统一调度各类线程](figures/zh_cn_image_000000_mysql_numa_flow.png "运行流程")
 
 ## 环境要求<a name="ZH-CN_TOPIC_0000002518540334"></a>
 
@@ -48,8 +50,8 @@
 |项目|版本|获取地址|
 |--|--|--|
 |操作系统|openEuler / CentOS|请根据实际环境准备|
-|MySQL源码|MySQL 8.0.20<br>MySQL 8.0.25|MySQL 8.0.20：[获取链接](https://downloads.mysql.com/archives/get/p/23/file/mysql-boost-8.0.20.tar.gz)<br>MySQL 8.0.25：[获取链接](https://downloads.mysql.com/archives/get/p/23/file/mysql-boost-8.0.25.tar.gz)|
-|NUMA调度优化Patch|对应MySQL 8.0.20和8.0.25版本的Patch|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/boostdb-patch-release-20260330.zip)|
+|MySQL源码|MySQL 8.0.20<br>MySQL 8.0.25|MySQL 8.0.20：[MySQL 8.0.20源码包下载](https://downloads.mysql.com/archives/get/p/23/file/mysql-boost-8.0.20.tar.gz)<br>MySQL 8.0.25：[MySQL 8.0.25源码包下载](https://downloads.mysql.com/archives/get/p/23/file/mysql-boost-8.0.25.tar.gz)|
+|NUMA调度优化Patch|对应MySQL 8.0.20和8.0.25版本的Patch|[MySQL NUMA调度优化Patch下载](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/boostdb-patch-release-20260330.zip)|
 
 ## 安装和使用特性<a id="ZH-CN_TOPIC_0000002550180081"></a>
 
@@ -121,21 +123,21 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
 9. 根据正常的编译安装MySQL源码的操作步骤进行MySQL的编译安装。详细信息请参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》。
 10. 在重新编译MySQL之后，还需额外在配置文件、启动参数或运行时配置系统变量才能生效。
 
-    本特性增加如[**表 5** MySQL NUMA调度特性参数说明以及配置建议](#MySQL_NUMA调度特性参数说明以及配置建议)所示MySQL系统变量，可在配置文件、启动参数或运行时设置，请按需选择其中一种方式进行操作。
+    本特性增加如[**表 3** MySQL NUMA调度特性参数说明以及配置建议](#MySQL_NUMA调度特性参数说明以及配置建议)所示MySQL系统变量，可在配置文件、启动参数或运行时设置，请按需选择其中一种方式进行操作。
 
-    **表 5** MySQL NUMA调度特性参数说明以及配置建议<a id="MySQL_NUMA调度特性参数说明以及配置建议"></a>
+    **表 3** MySQL NUMA调度特性参数说明以及配置建议<a id="MySQL_NUMA调度特性参数说明以及配置建议"></a>
 
     |参数|参数说明|配置建议|
     |--|--|--|
-    |sched_affinity_numa_aware|global级别参数，布尔类型，如果设置为ON且sched_affinity_foreground_thread不为空值，则sched_affinity_foreground_thread设置的CPU core(s)会根据numa node进行分组，而一个会话所在的线程只会在其中特定组中的core(s)间迁移。<br><br>本参数运行时可更改，默认值是OFF。|设置是否开启前台进程绑核。sched_affinity_foreground_thread不为空值时，则sched_affinity_foreground_thread设置的CPU core(s)会根据numa node进行分组，而一个会话所在的线程只会在其中特定组中的core(s)间迁移。建议配置为ON。|
+    |sched_affinity_numa_aware|global级别参数，布尔类型，如果设置为ON且sched_affinity_foreground_thread不为空值，则sched_affinity_foreground_thread设置的CPU core(s)会根据NUMA节点进行分组，而一个会话所在的线程只会在其中特定组中的core(s)间迁移。<br><br>本参数运行时可更改，默认值是OFF。|设置是否开启前台进程绑核。sched_affinity_foreground_thread不为空值时，则sched_affinity_foreground_thread设置的CPU core(s)会根据NUMA节点进行分组，而一个会话所在的线程只会在其中特定组中的core(s)间迁移。建议配置为ON。|
     |sched_affinity_foreground_thread|global级别参数，字符串类型，用于设置MySQL前台线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数在数据库运行时可更改，默认值是空值。当取值为空值，表示本类线程由操作系统调度，相当于未启用本参数。|指定MySQL前台线程（用户线程）运行的CPU core。建议前台线程和后台线程绑在不同的core上。|
-    |sched_affinity_log_writer|global级别参数，字符串类型，用于设置MySQL log_writer线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数在数据库运行时可更改，默认值是空值。当取值为空值，log_writer线程将恢复为由操作系统调度。|设置MySQL log_writer线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
-    |sched_affinity_log_flusher|global级别参数，字符串类型，用于设置MySQL log_flusher线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数在数据库运行时可更改，默认值是空值。当取值为空值，log_flusher线程将恢复为由操作系统调度。|设置MySQL log_flusher线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
-    |sched_affinity_log_write_notifier|global级别参数，字符串类型，用于设置MySQL log_write_notifier线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_write_notifier线程将恢复为由操作系统调度。|设置MySQL log_write_notifier线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
-    |sched_affinity_log_flush_notifier|global级别参数，字符串类型，设置MySQL log_flush_notifier线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_flush_notifier线程将恢复为由操作系统调度。|设置MySQL log_flush_notifier线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
-    |sched_affinity_log_checkpointer|global级别参数，字符串类型，设置MySQL log_checkpointer线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_checkpointer线程将恢复为由操作系统调度。|设置MySQL log_checkpointer线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
-    |sched_affinity_purge_coordinator|global级别参数，字符串类型，设置MySQL purge_coordinator线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，purge_coordinator线程将恢复为由操作系统调度。|设置MySQL purge_coordinator线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
-    |sched_affinity_log_closer|global级别参数，字符串类型，设置MySQL log_closer线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_closer线程将恢复为由操作系统调度。<br><br>**须知：**<br>MySQL 8.0.25中删除了log_closer线程，因此相应版本补丁中不提供该参数。|设置MySQL log_closer线程允许运行的CPU core(s)。建议后台线程绑在同一个numa node的core上。|
+    |sched_affinity_log_writer|global级别参数，字符串类型，用于设置MySQL log_writer线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数在数据库运行时可更改，默认值是空值。当取值为空值，log_writer线程将恢复为由操作系统调度。|设置MySQL log_writer线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
+    |sched_affinity_log_flusher|global级别参数，字符串类型，用于设置MySQL log_flusher线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数在数据库运行时可更改，默认值是空值。当取值为空值，log_flusher线程将恢复为由操作系统调度。|设置MySQL log_flusher线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
+    |sched_affinity_log_write_notifier|global级别参数，字符串类型，用于设置MySQL log_write_notifier线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_write_notifier线程将恢复为由操作系统调度。|设置MySQL log_write_notifier线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
+    |sched_affinity_log_flush_notifier|global级别参数，字符串类型，设置MySQL log_flush_notifier线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_flush_notifier线程将恢复为由操作系统调度。|设置MySQL log_flush_notifier线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
+    |sched_affinity_log_checkpointer|global级别参数，字符串类型，设置MySQL log_checkpointer线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_checkpointer线程将恢复为由操作系统调度。|设置MySQL log_checkpointer线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
+    |sched_affinity_purge_coordinator|global级别参数，字符串类型，设置MySQL purge_coordinator线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，purge_coordinator线程将恢复为由操作系统调度。|设置MySQL purge_coordinator线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
+    |sched_affinity_log_closer|global级别参数，字符串类型，设置MySQL log_closer线程允许运行的CPU core(s)。<br>有效取值由代表core编号的数字组合成的字符串。core编号可通过逗号（,）分隔，可通过减号（-）表示范围。以下均为合法的CPU core(s)取值：<br>- 空值<br>- 5<br>- 0,5,7<br>- 0,2-5,7<br><br>本参数运行时可更改，默认值是空值。当取值为空值，log_closer线程将恢复为由操作系统调度。<br><br>**须知：**<br>MySQL 8.0.25中删除了log_closer线程，因此相应版本补丁中不提供该参数。|设置MySQL log_closer线程允许运行的CPU core(s)。建议后台线程绑在同一个NUMA节点的core上。|
 
     - **方式一：修改配置文件。** 此种方法需要重启数据库方可生效。
       1. 在配置文件中配置系统变量。示例：
@@ -192,15 +194,15 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
 
 11. 可选：查看MySQL状态变量。
 
-    为支持查询调度管理器内部状态，本特性增加新增如[**表 6** MySQL状态变量名称和说明](#MySQL状态变量名称和说明)所示的MySQL状态变量。
+    为支持查询调度管理器内部状态，本特性增加新增如[**表 4** MySQL状态变量名称和说明](#MySQL状态变量名称和说明)所示的MySQL状态变量。
 
-    **表 6** MySQL状态变量名称和说明<a id="MySQL状态变量名称和说明"></a>
+    **表 4** MySQL状态变量名称和说明<a id="MySQL状态变量名称和说明"></a>
 
     |状态变量名称|说明|
     |--|--|
     |Sched_affinity_status|返回调度管理器中各个分组的负载情况。|
-    |Sched_affinity_group_number|返回系统NUMA node总数。|
-    |Sched_affinity_group_capacity|返回系统每个NUMA node中的Core数量。|
+    |Sched_affinity_group_number|返回系统NUMA节点总数。|
+    |Sched_affinity_group_capacity|返回系统每个NUMA节点中的Core数量。|
 
     开启MySQL NUMA调度优化特性后，执行如下SQL语句即可查看MySQL状态变量的信息。
 
@@ -212,18 +214,19 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
 
     MySQL NUMA调度优化特性可以使TPC-C综合性能提升10%，优化前后对比效果如[**图 3** MySQL NUMA调度优化特性优化前后性能对比](#MySQL_NUMA调度优化特性优化前后性能对比)所示。
 
-    **图 3** MySQL NUMA调度优化特性优化前后性能对比<a name="fig_mysql_numa_perf"></a><a id="MySQL_NUMA调度优化特性优化前后性能对比"></a><br>
-    ![](figures/MySQL_NUMA调度优化特性优化前后性能对比.png "MySQL_NUMA调度优化特性优化前后性能对比")
+    **图 3** MySQL NUMA调度优化特性优化前后性能对比<a name="fig_mysql_numa_perf"></a><a id="MySQL_NUMA调度优化特性优化前后性能对比"></a>
+
+    ![MySQL NUMA调度优化特性使能前后的TPC-C性能柱状对比，使能后综合性能明显提升](figures/MySQL_NUMA调度优化特性优化前后性能对比.png "MySQL_NUMA调度优化特性优化前后性能对比")
 
 ## 代码实现<a name="ZH-CN_TOPIC_0000002518700244"></a>
 
-本特性主要新增类如[**表 7** 新增类的名称及其说明](#新增类的名称及其说明)所示。
+本特性主要新增类如[**表 5** 新增类的名称及其说明](#新增类的名称及其说明)所示。
 
-**表 7** 新增类的名称及其说明<a id="新增类的名称及其说明"></a>
+**表 5** 新增类的名称及其说明<a id="新增类的名称及其说明"></a>
 
 |类名|说明|
 |--|--|
-|Sched_affinity_manager|调度管理器接口。<br><br>- 方法register_thread用于线程启动时向调度管理器注册自身，之后其调度由后者管理。<br>- 方法unregister_thread用于线程销毁前向调度管理器注销自身。<br>- 方法rebalance_group用于CPU core(s)相关参数变更时，更新调度管理器内部状态，以及存量线程的调度状态。<br>- 方法update_numa_aware用于sched_affinity_numa_aware参数变更时，更新调度管理器内部状态，以及存量线程的调度状态。<br>- 方法take_group_snapshot用于返回调度管理器内部状态的快照，字符串形式，由用户查询。<br>- 方法get_total_node_number用于返回系统NUMA node总数。<br>- 方法get_cpu_number_per_node用于返回系统每个NUMA node中的core数量。<br>- 方法check_cpu_string用于检查用户传入的CPU core(s)参数的合法性。|
+|Sched_affinity_manager|调度管理器接口。<br><br>- 方法register_thread用于线程启动时向调度管理器注册自身，之后其调度由后者管理。<br>- 方法unregister_thread用于线程销毁前向调度管理器注销自身。<br>- 方法rebalance_group用于CPU core(s)相关参数变更时，更新调度管理器内部状态，以及存量线程的调度状态。<br>- 方法update_numa_aware用于sched_affinity_numa_aware参数变更时，更新调度管理器内部状态，以及存量线程的调度状态。<br>- 方法take_group_snapshot用于返回调度管理器内部状态的快照，字符串形式，由用户查询。<br>- 方法get_total_node_number用于返回系统NUMA节点总数。<br>- 方法get_cpu_number_per_node用于返回系统每个NUMA节点中的core数量。<br>- 方法check_cpu_string用于检查用户传入的CPU core(s)参数的合法性。|
 |Sched_affinity_manager_numa|调度管理器的实现。|
 |Sched_affinity_manager_dummy|备份管理器的实现，所有接口的实现仅为返回符合调用者预期的值。<br><br>当Sched_affinity_manager_numa不可用时（如libnuma依赖不满足），启用Sched_affinity_manager_dummy。|
 
@@ -251,7 +254,7 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
 
 ## 修订记录<a name="ZH-CN_TOPIC_0000002518700240"></a>
 
-|发布日期|修订记录|
-|--|--|
-|2023-07-25|第二次正式发布。<br>更新MySQL NUMA调度优化特性的[安装和使用特性](#ZH-CN_TOPIC_0000002550180081)章节中合入补丁操作步骤的命令。|
-|2021-06-30|第一次正式发布。|
+|文档版本|发布日期|修改说明
+|--|--|--|
+|02|2023-07-25|第二次正式发布。<br>更新MySQL NUMA调度优化特性的[安装和使用特性](#ZH-CN_TOPIC_0000002550180081)章节中合入补丁操作步骤的命令。|
+|01|2021-06-30|第一次正式发布。|
