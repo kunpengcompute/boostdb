@@ -1,5 +1,7 @@
 # MySQL Read View版本跟踪优化 特性指南
 
+本文档介绍MySQL Read View版本跟踪优化特性，说明该特性通过为Read View增加版本跟踪机制提升高并发写场景性能，适用于需要在鲲鹏服务器上安装和使用该特性的用户。
+
 ## 特性描述<a name="ZH-CN_TOPIC_0000002602100002"></a>
 
 ### 简介<a name="ZH-CN_TOPIC_0000002602100003"></a>
@@ -28,7 +30,7 @@
 
 |项目|名称|版本|获取地址|
 |--|--|--|--|
-|操作系统|openEuler|22.03 LTS SP4|[获取链接](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|操作系统|openEuler|22.03 LTS SP4|[openEuler 22.03 LTS SP4镜像下载](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
 |Percona|Percona-Server|5.7.44-53|请参见《[BoostDB-Percona 安装指南](./boostdb-percona-install.md)》|
 
 ## 安装和使用特性<a name="ZH-CN_TOPIC_0000002602100006"></a>
@@ -42,8 +44,8 @@ BoostDB-Percona优化版本已默认集成本特性，无需单独获取补丁�
 3. （可选）通过Sysbench测试可以得到使能优化特性前后的性能提升效果，详细测试步骤请参见《[Sysbench 0.5&1.0测试指导](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html)》。本特性可以使Sysbench只写场景性能提升5%，优化前后对比效果如[图1 Read View版本跟踪优化特性优化前后性能对比](#Read_View版本跟踪优化特性优化前后性能对比)所示。
 
     **图1** Read View版本跟踪优化特性优化前后性能对比<a name="fig937192253919"></a><a id="Read_View版本跟踪优化特性优化前后性能对比"></a>
-    
-    <img src="figures/Read_View版本跟踪优化特性Sysbench写场景优化前后性能对比.png"/>
+
+    ![Sysbench只写场景下使能版本跟踪优化特性前后的性能柱状对比，使能后吞吐柱形明显高于未使能，性能明显提升](figures/Read_View版本跟踪优化特性Sysbench写场景优化前后性能对比.png)
 
 ## 安全检查与加固<a name="ZH-CN_TOPIC_0000002602100008"></a>
 
@@ -53,4 +55,10 @@ ASLR（Address Space Layout Randomization，地址空间布局随机化）是一
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/zh_cn_image_0000002504021297.png)
+![安全检查与加固章节中执行ASLR随机化配置命令后的操作回显示意，用于确认randomize_va_space参数设置结果](figures/zh_cn_image_0000002504021297.png)
+
+## 修订记录
+
+| 文档版本 | 发布日期 | 修改说明 |
+|--|--|--|
+| 01 | 2026-06-30 | 第一次正式发布。 |

@@ -1,6 +1,6 @@
 # Quick Start: MySQL LSE Optimization Feature
 
-<!-- md-trans-meta sourceCommit=2cdb5fa93a6c147cfea1a61507642c0535dc21c6 translatedAt=2026-10-20T06:48:49.831Z pushedAt=2026-10-20T09:42:35.376Z nl=2 -->
+<!-- md-trans-meta sourceCommit=256aadb6e63593be8488109ad352ab76c652ad7b translatedAt=2026-11-10T02:08:01.640Z pushedAt=2026-11-11T06:21:13.551Z nl=2 -->
 
 The MySQL Large System Extensions (LSE) optimization feature is a basic computation optimization function provided by the Kunpeng BoostKit MySQL acceleration kit for Kunpeng server OLTP scenarios. This feature introduces the atomic operation hardware acceleration solution of the Armv8.1 specification to move computation operations to the L3 cache for execution, effectively alleviating the linear performance degradation caused by intense lock contention in high-concurrency read/write environments. In sysbench tests with the 8U16G specification (8 vCPUs and 16 GB memory) and 256 concurrent threads, enabling this feature improves overall MySQL performance (read-only, read-write, and write-only) by about 5%.
 

@@ -1,5 +1,7 @@
 # MySQL记录匹配优化 特性指南
 
+本文档介绍MySQL记录匹配优化特性，说明其将逐字段比较优化为基于memcmp的整体记录比较的原理，并给出在鲲鹏服务器上安装使能该特性及排查启动报错的步骤，适用于在鲲鹏服务器上部署MySQL并提升OLTP只读场景性能的用户。
+
 ## 特性描述<a name="ZH-CN_TOPIC_0000002518697734"></a>
 
 ### 简介<a name="ZH-CN_TOPIC_0000002518537818"></a>
@@ -45,9 +47,9 @@
 
 |项目|版本|获取地址|
 |--|--|--|
-|操作系统|openEuler 22.03 LTS SP4|[获取链接](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
-|Percona|Percona-Server 5.7.44-53|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-5.7.44-53-v3/BoostDB-Percona-5.7.44-53.aarch64.rpm)|
-|Percona|Percona-Server 8.0.43-34|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-8.0.43-34-v2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|
+|操作系统|openEuler 22.03 LTS SP4|[openEuler 22.03 LTS SP4操作系统ISO镜像下载](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|Percona|Percona-Server 5.7.44-53|[Percona-Server 5.7.44-53 rpm包下载](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-5.7.44-53-v3/BoostDB-Percona-5.7.44-53.aarch64.rpm)|
+|Percona|Percona-Server 8.0.43-34|[Percona-Server 8.0.43-34 rpm包下载](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-8.0.43-34-v2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|
 
 ## 安装和使能特性<a name="ZH-CN_TOPIC_0000002550177571"></a>
 
@@ -73,8 +75,9 @@
 
 5. （可选）通过Sysbench测试可以得到使能记录匹配优化特性前后的性能提升效果，详细测试步骤请参见《[Sysbench 0.5&1.0 测试指导](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html)》。<br>通过记录匹配优化、字符集处理的SIMD和非对齐内存访问优化三特性叠加，可以使Sysbench只读场景性能提升10%，优化前后对比效果如[图 三特性叠加优化前后性能对比](#fig937192253919)所示。
 
-    **图 1** 三特性叠加优化前后性能对比<a name="fig937192253919"></a><a id="计算路径优化特性优化前后性能对比"></a><br>
-    ![](figures/计算路径优化特性优化前后性能对比.png "记录匹配优化特性优化前后性能对比")
+    **图 1** 三特性叠加优化前后性能对比<a name="fig937192253919"></a><a id="计算路径优化特性优化前后性能对比"></a>
+
+    ![三特性叠加使能前后Sysbench只读场景性能对比柱状图，使能后QPS柱明显高于未使能](figures/计算路径优化特性优化前后性能对比.png "记录匹配优化特性优化前后性能对比")
 
 ## 故障排除<a name="ZH-CN_TOPIC_0000002550137571"></a>
 
@@ -126,4 +129,10 @@ ASLR（Address Space Layout Randomization，地址空间布局随机化）是一
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/zh_cn_image_0000002518697736.png)
+![执行echo命令写入ASLR内核参数后，终端回显确认randomize_va_space取值为2的截图](figures/zh_cn_image_0000002518697736.png)
+
+## 修订记录
+
+|文档版本 | 发布日期 | 修改说明 |
+| --------| -------- | -------- |
+|01| 2025-12-30 | 第一次正式发布。 |

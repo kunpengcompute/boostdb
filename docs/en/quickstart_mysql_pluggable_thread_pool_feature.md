@@ -1,12 +1,12 @@
 # Quick Start: MySQL Pluggable Thread Pool Feature
 
-<!-- md-trans-meta sourceCommit=0329bc1cbb5916e473f54b25de21737377ed72cb translatedAt=2026-10-20T06:48:10.427Z pushedAt=2026-10-21T02:48:56.706Z nl=2 -->
+<!-- md-trans-meta sourceCommit=256aadb6e63593be8488109ad352ab76c652ad7b translatedAt=2026-11-10T02:07:51.445Z pushedAt=2026-11-11T06:34:31.813Z nl=2 -->
 
 This document uses MySQL 8.0.25 as an example to describe how to obtain and apply the patch, compile and install MySQL, install the plugin, and verify the usage, helping users quickly get started with the pluggable thread pool feature. According to the test results based on BenchmarkSQL TPC-C (a database transaction processing performance benchmark model) in the feature guide: before the thread pool feature is enabled, the performance of MySQL running 10,000 concurrent tasks is only about 10% of the original performance. After the thread pool feature is enabled, the performance can be maintained at 85% of the original performance. This feature provides the greatest benefits in online transaction processing (OLTP) short-query scenarios with a large number of connections, and also shows significant benefits in read-only short queries with a large number of connections.
 
 ## Feature Description
 
-The MySQL pluggable thread pool feature is one of the performance optimization features of the Kunpeng BoostKit MySQL acceleration kit, used to address performance degradation of the default MySQL connector under a large number of connections. The default MySQL connector allocates a thread to each connection. As the number of connections increases, context switching and the contention for hot locks can consume a large amount of CPU resources, deteriorating service performance.
+The MySQL pluggable thread pool feature is one of the performance optimization features of the Kunpeng BoostKit MySQL acceleration kit, used to address performance degradation of the default MySQL connector under a large number of connections. The default MySQL connector allocates a thread to each connection. As the number of connections increases, context switching and the contention for hot locks can consume a large amount of CPU resources, compromising service performance.
 
 When the thread pool connector module is used, it takes over connection establishment and scheduling: the entire thread pool is divided into several thread groups (the number of thread groups is the number of logical CPU cores on the server by default) and one timer thread. The listener thread in each group uses epoll (an event notification mechanism in the Linux kernel for efficiently listening on readable events of a large number of network connections) to listen for network tasks. Tasks are placed into a high-priority or normal queue, and idle worker threads take them out and process them by priority. The number of worker threads can be dynamically scaled so that the server maintains optimal performance even under a large number of client connections. This feature also supports transaction-priority-based scheduling and thread pool lockup prevention, and adds four status information tables to `information_schema` to monitor the thread pool status in real time.
 
@@ -35,7 +35,7 @@ Check the environment item by item according to the following table:
 |Processor check|lscpu|AArch64 architecture (Kunpeng 920 series)|Replace it with a Kunpeng server.|
 |CMake version check|cmake --version|Version higher than 3.7 (3.7.2 provided with openEuler 20.03 and 3.11.4 with 22.03)|Upgrade CMake.|
 |GCC version check|gcc -v|7.3.0 for openEuler 20.03 and 10.3.1 for 22.03|Upgrade GCC. See the *MySQL Porting Guide*.|
-|numactl dependency check|rpm -qa | grep numactl|numactl and numactl-devel are installed.|Run `yum install -y numactl numactl-devel*` to install them.|
+|numactl dependency check|rpm -qa \| grep numactl|numactl and numactl-devel are installed.|Run `yum install -y numactl numactl-devel*` to install them.|
 |Git availability check|git --version|Git version number|Configure the Yum repository and then run `yum install git` to install it.|
 
 ### Installation Procedure
@@ -44,7 +44,7 @@ Check the environment item by item according to the following table:
 
 |Software Type|Required/Optional|Package Description|Package Name|How to Obtain|
 |---|---|---|---|---|
-|Main installation package|Required|MySQL source package (includes Boost headers)|mysql-boost-8.0.25.tar.gz|[Official MySQL download page](https://downloads.mysql.com/archives/community/)|
+|Main installation package|Required|MySQL source package (includes Boost headers)|mysql-boost-8.0.25.tar.gz|[Official MySQL website](https://downloads.mysql.com/archives/community/)|
 |Feature patch|Required|Thread pool feature patch package (including `code-threadpool-for-MySQL-8.0.patch`, applicable to 8.0.25/8.0.30/8.0.35)|boostdb-patch-release-20260330.zip|[BoostDB patch release page](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/boostdb-patch-release-20260330.zip)|
 
 If the server can access the Internet, run the following commands to download the packages directly:
@@ -164,7 +164,7 @@ Expected output: The `thread_pool.so` file exists, indicating that the thread po
 
 #### Scenario Description
 
-MySQL uses one thread per connection by default. This section uses the example of installing the thread pool plugin online through SQL commands and verifying that it takes effect, to help users quickly enable the thread pool connector. After successful installation, the thread pool plugin connector is used to handle query requests of new connections, while the original default connector is retained and continues to handle connections established before the installation.
+MySQL uses one thread per connection by default. This section shows how to install the thread pool plugin online through SQL commands and verify that it takes effect, to help users quickly enable the thread pool connector. After successful installation, the thread pool plugin connector is used to handle query requests of new connections, while the original default connector is retained and continues to handle connections established before the installation.
 
 #### Procedure
 
@@ -321,7 +321,7 @@ The following frequently asked questions (FAQs) are organized based on the opera
 
 **Question**: What should I do if the warning "plugin is busy" is reported when uninstalling the thread pool plugin?
 
-**Answer**: This indicates that there are still user connections on the thread pool connector, and the plugin status changes from `ACTIVE` to `DELETE` (the uninstallation process status). First, disconnect the service connections, or run ` show processlist ` to confirm that no connections depend on the thread pool, and then uninstall the thread pool connector plugin (`UNINSTALL PLUGIN thread_pool`). At this point, because there are no connections, the uninstallation completes immediately. Next, uninstall the four status table plugins.
+**Answer**: This indicates that there are still user connections on the thread pool connector, and the plugin status changes from `ACTIVE` to `DELETE` (the uninstallation process status). First, disconnect the service connections, or run `show processlist` to confirm that no connections depend on the thread pool, and then uninstall the thread pool connector plugin (`UNINSTALL PLUGIN thread_pool`). At this point, because there are no connections, the uninstallation completes immediately. Next, uninstall the four status table plugins.
 
 ## More Functions
 
@@ -337,7 +337,7 @@ For more usage of the pluggable thread pool feature (full description of configu
 
 - [Sysbench 0.5 & 1.0 Test Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html)
 
-- [BenchmarkSQL Test Guide (TPC-C)](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengbenchmarksql_06_0001.html)
+- [BenchmarkSQL Test Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengbenchmarksql_06_0001.html)
 
 ## Change History
 
