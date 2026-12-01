@@ -1,10 +1,14 @@
 # SIMD-based MySQL Character Set Processing Optimization Feature Guide
 
+<!-- md-trans-meta sourceCommit=16ca89c9fc5d916bec3bf1bfe0db6ca18540d4a4 translatedAt=2026-11-10T02:05:37.095Z pushedAt=2026-11-10T08:31:52.136Z nl=2 -->
+
+This document describes the Single Instruction Multiple Data (SIMD)-based MySQL character set processing optimization feature, including its principles, environment requirements, installation and enabling steps, and performance improvement. It is intended for users who use Percona-Server on Kunpeng servers and require higher performance in read-only scenarios.
+
 ## Feature Description<a name="EN-US_TOPIC_0000002518697734"></a>
 
 ### Overview<a name="EN-US_TOPIC_0000002518537818"></a>
 
-This document describes how to install and enable the Single Instruction Multiple Data (SIMD)-based character set processing optimization feature on a Kunpeng server.
+This document describes how to install and enable the SIMD-based character set processing optimization feature on a Kunpeng server.
 
 In MySQL online transaction processing (OLTP) scenarios, when the sysbench tool is used to perform read-only tests, performance monitoring reveals that the main hotspot functions are character set processing-related functions (such as `my_strnxfrm_unicode`, `my_ismbchar_utf8`, `my_charpos_mb`, `my_hash_sort_utf8`, and `my_lengthsp_8bit`). For these hotspot functions, Kunpeng BoostKit uses SIMD instructions for vectorization-based acceleration, significantly improving the execution efficiency.
 
@@ -42,7 +46,7 @@ This document provides guidance based on specific environments. Before performin
 
 |Item|Version|How to Obtain|
 |--|--|--|
-|OS|openEuler 22.03 LTS SP4|[Link](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|OS|openEuler 22.03 LTS SP4|[openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
 |Percona|Percona-Server 5.7.44-53|For details, see [BoostDB-Percona Installation Guide](./boostdb-percona-install.md).|
 |Percona|Percona-Server 8.0.43-34|For details, see [BoostDB-Percona Installation Guide](./boostdb-percona-install.md).|
 
@@ -58,7 +62,7 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
         vi /etc/my.cnf
         ```
 
-    2. Press `i` to enter the insert mode. If the character set is `utf8`, add the character set and comparison rule configuration to the `[mysqld]` section. Select one of the following configurations based on your application scenario:
+    2. Press `i` to enter the insert mode. If the character set is `utf8`, add the character set and comparison rule configuration to the `[mysqld]` section. Select one of the following configurations based on your application scenario: 
 
         ```txt
         character_set_server = utf8
@@ -70,18 +74,18 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
         collation_server = utf8_unicode_ci
         ```
 
-        >![](public_sys-resources/icon_note.gif) **NOTE:**
-        >For Percona-Server 8.0.43-34, perform the following configurations:
-        >
-        > ```txt
-        > character_set_server = utf8mb3
-        > collation_server = utf8mb3_general_ci
-        >    ```
-        >
-        > ```txt
-        > character_set_server = utf8mb3
-        > collation_server = utf8mb3_unicode_ci
-        >    ```
+         >![](public_sys-resources/icon_note.gif) **NOTE:**
+         >For Percona-Server 8.0.43-34, perform the following configurations:
+         >
+         > ```txt
+         > character_set_server = utf8mb3
+         > collation_server = utf8mb3_general_ci
+         >    ```
+         >
+         > ```txt
+         > character_set_server = utf8mb3
+         > collation_server = utf8mb3_unicode_ci
+         >    ```
 
     3. If the character set is `utf8mb4`, add the character set and comparison rule configuration to the `[mysqld]` section. Select one of the following configurations based on your application scenario:
 
@@ -120,26 +124,31 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
     >![](public_sys-resources/icon_note.gif) **NOTE:**
     >For details about how to access the client, see [Running MySQL](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_03_0013.html) in the *MySQL Porting Guide*.
 
-    **Figure 1** Querying the character set and collation of the database<a name="fig1447410214484"></a><a id="querying-the-character-set-and-collation-of-the-database"></a><br>
-    ![](figures/querying_the_character_set_and_collation_of_the_database.png "Querying the character set and collation of the database")
+    **Figure 1** Querying the character set and collation of the database<a name="fig1447410214484"></a><a id="querying-the-character-set-and-collation-of-the-database"></a>
 
-    **Figure 2** Querying the character set and collation of the table<a name="fig13338178174811"></a><a id="querying-the-character-set-and-collation-of-the-table"></a><br>
-    ![](figures/querying_the_character_set_and_collation_of_the_table.png "Querying the character set and collation of the table")
+    ![Screenshot of the result after the query for the database character set is executed, showing the default character set and collation values of the sbtest database](figures/querying_the_character_set_and_collation_of_the_database.png "Querying the character set and collation of the database")
 
-    **Figure 3** Obtaining the table information of the database (The `collation` column indicates the collation.)<a name="fig762681216487"></a><a id="obtaining-the-table-information-of-the-database"></a><br>
-    ![](figures/obtaining_the_table_information_of_the_database.png "Obtaining the table information of the database")
+    **Figure 2** Querying the character set and collation of the table<a name="fig13338178174811"></a><a id="querying-the-character-set-and-collation-of-the-table"></a>
+
+    ![Output of the show create table sbtest1 command, showing the default character set and collation configuration items of the sbtest1 table](figures/querying_the_character_set_and_collation_of_the_table.png "Querying the character set and collation of the table")
+
+    **Figure 3** Obtaining the table information of the database (the `Collation` column indicating the collation)<a name="fig762681216487"></a><a id="obtaining-the-table-information-of-the-database"></a>
+
+    ![Screenshot of the show table status command output, where the `Collation` column indicates the collation of the table](figures/obtaining_the_table_information_of_the_database.png "Obtaining the table information of the database")
 
 5. (Optional) Perform the sysbench test to compare the performance before and after the SIMD-based character set processing optimization feature is enabled. For details about the test procedure, see [Sysbench 0.5 & 1.0 Test Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html).<br>With the combined use of record matching optimization, SIMD-based character set processing optimization, and unaligned memory access optimization, the performance can be improved by about 10% in sysbench read-only test scenarios. [**Figure 4**](#performance-comparison-before-and-after-optimization-with-the-three-features) shows the performance comparison before and after the optimization.
 
-    **Figure 4** Performance comparison before and after optimization with the three features<a name="fig937192253919"></a><a id="performance-comparison-before-and-after-optimization-with-the-three-features"></a><br>
-    ![](figures/performance_comparison_character_set.png "Performance comparison before and after optimization with the three features")
+    **Figure 4** Performance comparison before and after optimization with the three features<a name="fig937192253919"></a><a id="performance-comparison-before-and-after-optimization-with-the-three-features"></a>
+
+    ![Bar chart comparing the sysbench read-only performance before and after the three features are enabled together, where the performance with the features enabled is significantly higher than that with the features disabled](figures/performance_comparison_character_set.png "Performance comparison before and after optimization with the three features")
 
 ## Security Check and Hardening<a name="EN-US_TOPIC_0000002518537816"></a>
 
 Address space layout randomization (ASLR) is a security technology against buffer overflow. It randomizes the layout of linear areas such as heap, stack, and shared library mapping to make it difficult for attackers to predict target addresses and directly locate code, thereby preventing overflow attacks.
 
 ```bash
+# Set the ASLR level to 2 (full randomization), which requires root; after the execution, you can run cat /proc/sys/kernel/randomize_va_space to verify that the output is 2.
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/en-us_image_0000002518697736.png)
+![Output of the command for viewing the value of /proc/sys/kernel/randomize_va_space after ASLR is configured, where the value 2 indicates full randomization](figures/en-us_image_0000002518697736.png)

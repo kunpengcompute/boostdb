@@ -1,5 +1,9 @@
 # MySQL Plan Cache Feature Guide
 
+<!-- md-trans-meta sourceCommit=16ca89c9fc5d916bec3bf1bfe0db6ca18540d4a4 translatedAt=2026-11-10T02:03:50.844Z pushedAt=2026-11-11T01:41:43.628Z nl=2 -->
+
+This document describes the MySQL plan cache feature. By caching the execution plans of prepared statements, the feature improves MySQL OLTP performance. The document is intended for users who install and use this feature on servers running the openEuler OS.
+
 ## Feature Description<a id="EN-US_TOPIC_0000002261217842"></a>
 
 ### Introduction<a id="EN-US_TOPIC_0000002295815681"></a>
@@ -8,18 +12,18 @@ This document describes how to install and use the MySQL plan cache feature on a
 
 The MySQL plan cache feature in the current BoostDB version is supported only on Percona-Server 8.0.43-34.
 
-When an SQL statement is input into the MySQL server, it typically goes through several stages: lexical and syntactic analysis, optimization, execution plan generation, and execution. The primary output of the first three stages is the execution plan for the SQL statement. When there are multiple possible execution plans for an SQL statement, the optimizer selects the most optimal one (usually the one that consumes the least system resources, including CPU and I/O) as the final execution plan to be executed. The process of generating execution plans can be time-consuming, especially when there are many possible execution plans.
+When an SQL statement is input into the MySQL server, it typically goes through several stages: lexical and syntactic analysis, optimization, execution plan generation, and execution. The primary output of the first three stages is the execution plan for the SQL statement. When there are multiple possible execution plans for an SQL statement, the optimizer selects the optimal one (usually the one that consumes the least system resources, including CPU and I/O) as the final execution plan to be executed. The process of generating execution plans can be time-consuming, especially when there are many possible execution plans.
 
 Prepared statements use placeholders to replace values in SQL statements, thereby enabling template-based or parameter-based optimization for SQL statements. Traditional MySQL prepared statements can only save the time required for parsing and rewriting SQL statements. However, optimizing an SQL statement and generating an execution plan for it can be resource-intensive and time-consuming.
 
-To address this issue, Kunpeng BoostKit introduces the MySQL plan cache feature. This feature caches the final execution plan of a prepared statement. When the `EXECUTE` statement is executed, the cached execution plan is directly used. This skips execution plan generation for the SQL statement to improve the execution performance, thus enhancing MySQL OLTP performance. This feature can improve the performance by 10% in sysbench read-only scenarios.
+To address this issue, Kunpeng BoostKit introduces the MySQL plan cache feature. This feature caches the final execution plan of a prepared statement. When the `EXECUTE` statement is executed, the cached execution plan is directly used. This skips the entire execution plan generation process for the SQL statement to improve the execution performance, thus enhancing MySQL OLTP performance. This feature can improve the performance by 10% in sysbench read-only scenarios.
 
 ### Principles<a id="EN-US_TOPIC_0000002261222518"></a>
 
 [Figure 1](#fig32415431294) shows the basic principles and process of the MySQL plan cache feature based on prepared statements.
 
 **Figure 1** Plan cache workflow<a id="fig32415431294"></a><br>
-![](figures/mysql_plan_cache_workflow.png "Plan cache workflow")
+![Plan cache workflow: The system determines whether there is a reusable cached plan after responding to the EXECUTE request. If the applicability check is passed, the cached plan is reused; otherwise, the native optimization process is used.](figures/mysql_plan_cache_workflow.png "Plan Cache workflow")
 
 1. The system responds to the `EXECUTE` request and restores the execution context of the current prepared statement.
 2. The system determines whether there is a cached plan that can be directly reused for the current query.
@@ -56,8 +60,8 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Be
 
 | Item    | Name                    | Version                           | How to Obtain|
 | ---------- | -------------------------- | --------------------------------- | --- |
-| OS| openEuler 24.03 LTS SP3  | openEuler 24.03 LTS SP3 for Arm| [Link](https://repo.openeuler.org/openEuler-24.03-LTS-SP3/ISO/aarch64/openEuler-24.03-LTS-SP3-everything-aarch64-dvd.iso)|
-| Percona    | percona-server-8.0.43-34 | 8.0.43-34                       | For details, see [BoostDB-Percona Installation Guide](./boostdb-percona-install.md).|
+| OS | openEuler 24.03 LTS SP3  | openEuler 24.03 LTS SP3 for Arm | [openEuler-24.03-LTS-SP3-everything-aarch64-dvd.iso](https://repo.openeuler.org/openEuler-24.03-LTS-SP3/ISO/aarch64/openEuler-24.03-LTS-SP3-everything-aarch64-dvd.iso) |
+| Percona    | percona-server-8.0.43-34 | 8.0.43-34                       | See [BoostDB-Percona Installation Guide](./boostdb-percona-install.md) to obtain the optimized Percona-Server 8.0.43-34. |
 
 ## Feature Installation<a id="EN-US_TOPIC_0000002295742629"></a>
 
@@ -76,8 +80,9 @@ The following steps apply only to Percona-Server 8.0.43-34.
    If the preceding variables can be queried, the MySQL plan cache feature has been successfully enabled.
 3. (Optional) Perform the sysbench test to compare the performance before and after this feature is enabled. For details about the test procedure, see [Sysbench 0.5 & 1.0 Test Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html). The MySQL plan cache feature can improve the performance of Percona-Server 8.0.43-34 by 10% in sysbench read-only scenarios. [**Figure 2**](#mysql-plan-cache-perf-compare) shows the performance comparison before and after the optimization.
 
-   **Figure 2** Performance comparison before and after the MySQL plan cache feature is enabled<a name="fig937192253920"></a><a id="mysql-plan-cache-perf-compare"></a><br>
-   ![Performance comparison before and after the MySQL plan cache feature is enabled](figures/mysql_plan_cache_perf_compare.png "Performance comparison before and after the MySQL plan cache feature is enabled")
+   **Figure 2** Performance comparison before and after the MySQL plan cache feature is enabled<a name="fig937192253920"></a><a id="mysql-plan-cache-perf-compare"></a>
+
+    ![Bar chart comparing throughput in sysbench read-only scenarios before and after the MySQL plan cache feature is enabled, showing significantly higher throughput after the feature is enabled](figures/mysql_plan_cache_perf_compare.png)
 
 ## Feature Usage<a id="EN-US_TOPIC_0000002295815685"></a>
 
@@ -116,7 +121,7 @@ The following steps apply only to Percona-Server 8.0.43-34.
    FROM 'SELECT id FROM t_order WHERE user_id = ? AND order_status = ?';
    ```
 
-4. Run the `EXECUTE` statement to execute the same SQL statement for multiple times, and observe the cached plan creation and hit status using status variables.
+4. Run the same `EXECUTE` statement multiple times, and observe the cached plan creation and hit status using status variables.
 
    ```sql
    SET @uid = 10001;
@@ -181,7 +186,7 @@ The following steps apply only to Percona-Server 8.0.43-34.
 
 - The table structure changes, or other DDL operations cause the cached plan to be incompatible with the current metadata.
 - Prepared statements are re-preprocessed.
-- Environments such as `optimizer_switch` or the character set change.
+- `optimizer_switch` or character set environments change.
 - The number of table records has changed beyond the threshold specified by `plan_cache_allow_change_ratio`.
 - After `OPTIMIZE TABLE` is executed on the target table, the cached plan may become invalid.
 - During plan restoration, if the system detects that the environment does not match or the restoration fails, the cached plan will become invalid immediately and the native optimization process will be used.
@@ -191,7 +196,8 @@ The following steps apply only to Percona-Server 8.0.43-34.
 Address space layout randomization (ASLR) is a security technology against buffer overflow. It randomizes the layout of linear areas such as heap, stack, and shared library mapping to make it difficult for attackers to predict target addresses and directly locate code, thereby preventing overflow attacks.
 
 ```bash
+# Set the ASLR level to 2 (full randomization), which requires root; after the execution, you can run cat /proc/sys/kernel/randomize_va_space to verify that the output is 2.
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/en-us_image_0000002504021297.png)
+![Screenshot of the ASLR security hardening operation: running the echo command in the command line to write 2 to randomize_va_space to enable ASLR](figures/en-us_image_0000002504021297.png)
