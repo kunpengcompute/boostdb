@@ -141,7 +141,7 @@ Install, enable, and verify KAEzstd in MySQL, and use sysbench to assess the sto
 
 4. Perform the sysbench test to obtain data about the saved storage space and the TPS deterioration before and after the MySQL KAEzstd page compression and decompression optimization feature is applied. For details about the test procedures, see  [sysbench 0.5 & 1.0 Test Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html).
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:** 
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:** 
     >When sysbench is used to import data, add the following command to the table creation statement in the sysbench script  **oltp\_common.lua**:
 >
     >```bash

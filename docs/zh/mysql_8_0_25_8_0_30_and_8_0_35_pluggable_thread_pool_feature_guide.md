@@ -270,7 +270,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 
     - 方式一：执行以下SQL语句，安装线程池插件。
 
-        >![](public_sys-resources/icon_notice.gif) **须知：** 
+        >![](public_sys-resources/icon-notice.gif) **须知：** 
         >当前方式安装线程池插件后，将立即生效。
 
         ```sql
@@ -285,7 +285,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 
     - 方式二：在MySQL配置文件中添加线程池插件配置信息。
 
-        >![](public_sys-resources/icon_notice.gif) **须知：** 
+        >![](public_sys-resources/icon-notice.gif) **须知：** 
         >当前方式安装线程池插件后，需要重启数据库才能生效。
 
         ```bash
@@ -347,7 +347,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 
     - 方式二：若在配置文件中有设置加载线程池插件的配置行，可在执行**UNINSTALL**命令后删除该配置行。
 
-        >![](public_sys-resources/icon_notice.gif) **须知：** 
+        >![](public_sys-resources/icon-notice.gif) **须知：** 
         >当前方式卸载线程池插件后，需要重启数据库才能生效。
 
         ```bash
@@ -489,12 +489,12 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 - transactions模式下，只有已经启动事务的其他语句可以进入高优先级队列，具体取决于连接中当前可用的高优先级票据的数量。详细信息请参见[thread\_pool\_high\_prio\_tickets](#thread_pool_high_prio_tickets)。
 - statements模式下，所有单独的语句进入高优先级队列，与连接的事务状态和可用的高优先级票据的数量无关。该值可以用高优先级连接的Session。
 
-    >![](public_sys-resources/icon_notice.gif) **须知：** 
+    >![](public_sys-resources/icon-notice.gif) **须知：** 
     >若全局设置该值，等效于所有连接都是同等优先级，即没有优先级。
 
 - none模式下，禁用连接的高优先级队列。有些连接（例如：监视）可能对执行延迟不敏感，也可能从不分配服务器资源，否则会影响其他连接的性能。这些连接并不真正需要高优先级的调度，可对这些连接设置Session范围的优先级none。
 
-    >![](public_sys-resources/icon_notice.gif) **须知：** 
+    >![](public_sys-resources/icon-notice.gif) **须知：** 
     >若全局设置该参数为none，等效于所有连接都是同等优先级，即没有优先级。
 
 #### thread\_pool\_high\_prio\_tickets<a name="ZH-CN_TOPIC_0000002550142871" id="thread_pool_high_prio_tickets"></a>

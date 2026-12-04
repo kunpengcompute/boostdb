@@ -534,7 +534,7 @@ After KOVAE is installed, you need to enable KOVAE in the database and ensure th
 
 4. Load the target table to KOVAE, so that the SQL statements related to the target table can be executed in KOVAE. `t1` indicates the name of the target table. Change it based on actual requirements.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Each table needs to be configured only once. The target table needs to be loaded to KOVAE again after the MySQL service is restarted.
 
     ```sql

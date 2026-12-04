@@ -86,7 +86,7 @@ BoostDB-Percona优化版本已默认集成MySQL Binlog组提交的两阶段提�
    innodb_redo_flush_at_prepare=DEFERRED
    ```
 
-   > ![](public_sys-resources/icon_notice.gif)**须知：**
+   > ![](public_sys-resources/icon-notice.gif)**须知：**
    > `innodb_redo_flush_at_prepare`为非`OFF`值时，必须同时满足上述安全约束；任一约束不满足时，事务不会进入延迟刷盘路径。
 
 2. 启动后执行以下命令，确认参数已经生效。

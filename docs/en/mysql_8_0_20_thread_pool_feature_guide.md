@@ -324,12 +324,12 @@ This parameter is used to provide finer-grained control over high-priority sched
 
 - `statements`: All individual statements enter the high-priority queue, regardless of the transaction status of the connection or the number of available high-priority tickets. This option can be used to prioritize sessions for specific connections.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Setting this parameter to `statements` globally essentially disables high-priority scheduling, since in this case all statements from all connections have the same priority.
 
 - `none`: The high-priority queue of a connection is disabled. Some connections (for example, the monitoring connection) may be insensitive to execution latency and may never occupy any server resources; otherwise, they would impact performance of other connections. Such connections do not really require high-priority scheduling. You can set their priority to `none` in the session scope.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Setting this parameter to `none` globally essentially disables high-priority scheduling, since in this case all statements from all connections have the same priority.
 
 #### thread\_pool\_high\_prio\_tickets<a name="EN-US_TOPIC_0000002518702942" id="thread_pool_high_prio_tickets"></a>

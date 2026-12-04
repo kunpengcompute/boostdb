@@ -137,7 +137,7 @@ MySQL透明页压缩是MySQL InnoDB存储引擎提供的一种数据压缩技术
 
 4. 通过Sysbench测试可以得到使用MySQL KAEZstd页压缩解压缩优化特性前后的存储空间节约程度和TPS劣化程度，详细测试步骤请参见《[Sysbench 0.5&1.0 测试指导](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html)》。
 
-    >![](public_sys-resources/icon_notice.gif) **须知：** 
+    >![](public_sys-resources/icon-notice.gif) **须知：** 
     >使用Sysbench导入数据时，需要在Sysbench工具的oltp\_common.lua脚本的建表语句中加上如下内容。
     >
     >```bash

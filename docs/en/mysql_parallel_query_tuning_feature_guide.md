@@ -111,7 +111,7 @@ The detailed procedure is as follows:
     |MySQL 8.0.20|[Link](https://github.com/mysql/mysql-server/archive/mysql-8.0.20.tar.gz)|
     |MySQL 8.0.25|[Link](https://github.com/mysql/mysql-server/archive/mysql-8.0.25.tar.gz)|
 
-    ![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    ![](public_sys-resources/icon-notice.gif) **NOTICE:**
     The code downloaded from GitHub does not contain the `boost` folder. You can download the source code containing `boost` from the MySQL official website and obtain the `boost` folder from the source code. The path to the `boost` folder will be used during compilation.
 
 2. Download the patch packages of the MySQL parallel query tuning feature based on [**Table 2**](#patch-packages-for-different-mysql-versions).

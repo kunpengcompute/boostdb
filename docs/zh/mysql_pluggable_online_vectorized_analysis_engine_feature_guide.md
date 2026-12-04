@@ -540,7 +540,7 @@ KOVAE是以MySQL插件库形式使用，无法独立运行，需要在已安装M
 
 4. 将目标表加载到KOVAE中，才能使目标表相关的SQL在KOVAE中执行。t1为目标表的名称，请根据实际情况填写。
 
-    >![](public_sys-resources/icon_notice.gif) **须知：**
+    >![](public_sys-resources/icon-notice.gif) **须知：**
     >每个表只需操作一次，重启MySQL服务后需要重新将目标表加载到KOVAE中。
 
     ```sql
