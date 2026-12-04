@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#191919"/>
+    </marker>
+    <style>
+      .title  { font: 700 26px "Microsoft YaHei","SimHei",sans-serif; fill:#31333D; }
+      .head   { font: 700 22px "Microsoft YaHei","SimHei",sans-serif; fill:#191919; }
+      .step   { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#191919; }
+      .skip   { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#8A8E97; }
+      .legend { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#4E5969; }
+      .term   { font: 400 18px "Microsoft YaHei","SimHei",sans-serif; fill:#FFFFFF; }
+      .done   { fill:#C2D5FE; }
+      .todo   { fill:#F2F3F5; stroke:#A9ADB5; stroke-width:1.5; stroke-dasharray:7 5; }
+      .edge   { stroke:#191919; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .line   { stroke:#191919; stroke-width:1.8; fill:none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#FFFFFF"/>
+  <text x="600" y="44" text-anchor="middle" class="title">MySQL Binlog组提交2PC解耦提交流程</text>
+
+  <circle cx="600" cy="96" r="28" fill="#686D75" class="terminal"/>
+  <text x="600" y="102" text-anchor="middle" class="term">开始</text>
+  <path d="M600 124 L600 148" class="edge"/>
+
+  <rect x="430" y="148" width="340" height="54" rx="6" class="process done"/>
+  <text x="600" y="182" text-anchor="middle" class="step">客户端执行 COMMIT</text>
+  <path d="M600 202 L600 224" class="edge"/>
+
+  <rect x="370" y="224" width="460" height="54" rx="6" class="process done"/>
+  <text x="600" y="258" text-anchor="middle" class="step">innodb_redo_flush_at_prepare</text>
+
+  <path d="M600 278 L600 315" class="line"/>
+  <path d="M220 315 L980 315" class="line"/>
+  <path d="M220 315 L220 360" class="edge"/>
+  <path d="M600 315 L600 360" class="edge"/>
+  <path d="M980 315 L980 360" class="edge"/>
+
+  <rect x="60"  y="360" width="320" height="58" rx="6" fill="#E8EFFF" class="process"/>
+  <text x="220" y="397" text-anchor="middle" class="head">OFF</text>
+
+  <rect x="440" y="360" width="320" height="58" rx="6" fill="#E8EFFF" class="process"/>
+  <text x="600" y="397" text-anchor="middle" class="head">WRITE_ONLY</text>
+
+  <rect x="820" y="360" width="320" height="58" rx="6" fill="#E8EFFF" class="process"/>
+  <text x="980" y="397" text-anchor="middle" class="head">DEFERRED</text>
+
+  <path d="M220 418 L220 452" class="edge"/>
+  <path d="M600 418 L600 452" class="edge"/>
+  <path d="M980 418 L980 452" class="edge"/>
+
+  <rect x="70"  y="452" width="300" height="74" rx="6" class="process done"/>
+  <text x="220" y="497" text-anchor="middle" class="step">redo write</text>
+
+  <rect x="450" y="452" width="300" height="74" rx="6" class="process done"/>
+  <text x="600" y="497" text-anchor="middle" class="step">redo write</text>
+
+  <rect x="830" y="452" width="300" height="74" rx="6" class="process todo"/>
+  <text x="980" y="497" text-anchor="middle" class="skip">redo write</text>
+
+  <path d="M220 526 L220 548" class="edge"/>
+  <path d="M600 526 L600 548" class="edge"/>
+  <path d="M980 526 L980 548" class="edge"/>
+
+  <rect x="70"  y="548" width="300" height="74" rx="6" class="process done"/>
+  <text x="220" y="593" text-anchor="middle" class="step">写入 OS 页缓存</text>
+
+  <rect x="450" y="548" width="300" height="74" rx="6" class="process done"/>
+  <text x="600" y="593" text-anchor="middle" class="step">写入 OS 页缓存</text>
+
+  <rect x="830" y="548" width="300" height="74" rx="6" class="process todo"/>
+  <text x="980" y="593" text-anchor="middle" class="skip">写入 OS 页缓存</text>
+
+  <path d="M220 622 L220 644" class="edge"/>
+  <path d="M600 622 L600 644" class="edge"/>
+  <path d="M980 622 L980 644" class="edge"/>
+
+  <rect x="70"  y="644" width="300" height="74" rx="6" class="process done"/>
+  <text x="220" y="689" text-anchor="middle" class="step">fsync</text>
+
+  <rect x="450" y="644" width="300" height="74" rx="6" class="process todo"/>
+  <text x="600" y="689" text-anchor="middle" class="skip">fsync</text>
+
+  <rect x="830" y="644" width="300" height="74" rx="6" class="process todo"/>
+  <text x="980" y="689" text-anchor="middle" class="skip">fsync</text>
+
+  <path d="M220 718 L220 744" class="line"/>
+  <path d="M600 718 L600 744" class="line"/>
+  <path d="M980 718 L980 744" class="line"/>
+  <path d="M220 744 L980 744" class="line"/>
+  <path d="M600 744 L600 766" class="edge"/>
+
+  <rect x="380" y="766" width="440" height="62" rx="6" class="process done"/>
+  <text x="600" y="805" text-anchor="middle" class="step">写入并同步 binlog</text>
+
+  <path d="M600 828 L600 850" class="edge"/>
+  <rect x="430" y="850" width="340" height="50" rx="6" class="process done"/>
+  <text x="600" y="882" text-anchor="middle" class="step">InnoDB 完成 commit</text>
+
+  <path d="M600 900 L600 922" class="edge"/>
+  <circle cx="600" cy="950" r="28" fill="#686D75" class="terminal"/>
+  <text x="600" y="956" text-anchor="middle" class="term">完成</text>
+
+  <rect x="907" y="895" width="46" height="30" rx="5" class="todo"/>
+  <text x="969" y="917" class="legend">灰色虚线框代表跳过</text>
+</svg>
