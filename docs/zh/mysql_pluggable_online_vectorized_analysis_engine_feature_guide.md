@@ -272,7 +272,7 @@ KOVAE仅支持如[**表 1** 支持的数据类型](#支持的数据类型)所示
     - CPU消耗将增加，取决于kovae\_threadpool\_size、kovae\_parallel\_threads、可用CPU数和正在KOVAE上执行的SQL数的共同影响。
     - 内存消耗将增加，执行单条SQL，最大消耗内存 ≈ \(SQL所有相关算子并行总数 + 算子数\*数据队列大小\)\*1024行\*单行数据大小。
 
-        >![](public_sys-resources/icon_note.gif) **说明：**
+        >![](public_sys-resources/icon-note.gif) **说明：**
         >批处理行数一次最大默认1024行。
 
     - 占用磁盘的容量可能增加，Join、Sort、Materialize、Agg相关算子保存数据量超过设定值后，将触发落盘，并使用磁盘空间缓存数据。另外，KOVAE根据设置的日志级别输出日志记录到MySQL error log文件或通过后台标准输出。
@@ -462,7 +462,7 @@ KOVAE是以MySQL插件库形式使用，无法独立运行，需要在已安装M
 
     KOVAE插件支持两种安装方法。
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >为阻止缓冲区溢出攻击，建议使用ASLR（Address space layout randomization）技术，通过堆、栈、共享库映射等线性区布局的随机化，增加攻击者预测目的地址的难度，防止攻击者直接定位攻击代码位置。该技术可作用于堆、栈、内存映射区（mmap基址、shared libraries、vdso页）。
     >开启ASLR的命令如下：
     >
@@ -680,7 +680,7 @@ KOVAE是以MySQL插件库形式使用，无法独立运行，需要在已安装M
 1. 通过MySQL客户端登录MySQL服务。
 2. 卸载所有第二引擎为KOVAE的表。t1为目标表的名称，请根据实际情况填写。
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >如果需要卸载多个表，需要对目标卸载表逐一执行卸载表的SQL。
 
     ```sql

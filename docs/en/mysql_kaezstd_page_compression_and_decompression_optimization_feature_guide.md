@@ -96,7 +96,7 @@ Obtain the MySQL source code, integrate the patch package of the MySQL KAEzstd p
     cmake .. -DBUILD_CONFIG=mysql_release -DWITH_ZSTD=system -DCMAKE_INSTALL_PREFIX=/usr/local/mysql -DMYSQL_DATADIR=/data/mysql/data -DWITH_BOOST=/home/mysql-8.0.25/boost/boost_1_73_0
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:** 
+    >![](public_sys-resources/icon-note.gif) **NOTE:** 
     >If "Cannot find system zstd libraries" is displayed after you run the  **cmake**  command, see  [The zstd Library Cannot Be Found During the Integration of the MySQL KAEzstd Page Compression and Decompression Optimization Patch Package](#EN-US_TOPIC_0000002133806097).
 
     Follow the subsequent steps in the  _MySQL Porting Guide_  to finish the compilation and installation.

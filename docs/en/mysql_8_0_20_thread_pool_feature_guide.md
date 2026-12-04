@@ -81,7 +81,7 @@ For details about the function configuration, see [Parameters](#parameters).
     cd mysql-8.0.20
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >You can also download [mysql-boost-8.0.20.tar.gz](https://cdn.mysql.com/archives/mysql-8.0/mysql-boost-8.0.20.tar.gz) and save it to the target path, for example, `/home`.
 
 2. In the root directory of the source code, run the `git init` command to create Git management information.
@@ -92,7 +92,7 @@ For details about the function configuration, see [Parameters](#parameters).
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
 >
     > ```bash

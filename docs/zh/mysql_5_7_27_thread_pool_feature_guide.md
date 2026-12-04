@@ -67,7 +67,7 @@
     cd mysql-5.7.27
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >您也可以通过下载[mysql-boost-5.7.27.tar.gz](https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-boost-5.7.27.tar.gz)并存放至目标路径，例如“/home”。
 
 3. 在源码根目录，使用git初始化命令来建立git管理信息。
@@ -78,7 +78,7 @@
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >- 若执行**git add -A**时报错，请根据提示执行**git config --global --add safe.directory /home/mysql-5.7.27**命令。
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
@@ -368,7 +368,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 mysql --port='extra-port-number' --protocol=tcp
 ```
 
->![](public_sys-resources/icon_note.gif) **说明：** 
+>![](public_sys-resources/icon-note.gif) **说明：** 
 >若未启用该配置（配置值为0），且由于启用线程池特性时所有工作线程都处于忙碌状态或被锁定而无法建立新的连接时，还可在MySQL服务运行所在的系统上，使用本地连接接入。
 >
 >```bash

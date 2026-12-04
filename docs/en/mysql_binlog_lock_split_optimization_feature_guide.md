@@ -44,7 +44,7 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
     rpm -ivh BoostDB-Percona-5.7.44-53.aarch64.rpm
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >If dependency packages have been installed but the RPM-related check fails, run the following command to skip the dependency check (using `--nodeps`):
     >
     >```bash

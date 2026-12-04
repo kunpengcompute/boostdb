@@ -26,7 +26,7 @@ In addition to single tables, simple parallel query of multiple tables is allowe
     select {<Column_name>| Aggregate } from table where {=|>| < |>= |<= |like |between…and| in} group by {<Column_name>} having {<Column_name>}order by {<Column_name>| Aggregate } limit x
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- In the trustlist format, `select` and `from` are mandatory, and `where`, `group by`, `having`, `order by`, and `limit` are optional.
     >- Aggregate can be SUM, MIN, MAX, AVG, or COUNT.
 
@@ -36,7 +36,7 @@ In addition to single tables, simple parallel query of multiple tables is allowe
     select {<Column_name>| Aggregate } from table1 table2 …  where {=|>| < |>= |<= |like |between…and| in} group by {<Column_name>} having {<Column_name>}order by {<Column_name>} limit x
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- In the trustlist format, `select` and `from` are mandatory, and `where`, `group by`, `having`, `order by`, and `limit` are optional.
     >- Parallel query does not take effect for system tables, temporary tables, non-InnoDB tables, stored procedures, or serialized isolation levels.
 
@@ -146,7 +146,7 @@ The detailed procedure is as follows:
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE**
+    >![](public_sys-resources/icon-note.gif) **NOTE**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengdbs_02_0002.html) and then install Git.
 >
     > ```bash
@@ -216,7 +216,7 @@ You can use the parallel query tuning feature in either of the following ways:
 
     You can change the value of `parallel_cost_threshold` based on the actual requirements. If the value is set to `0`, all queries will be executed in parallel. If this parameter is set to a non-zero value, parallel query is performed when the estimated cost is greater than the value.
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >If the MySQL parallel query tuning feature does not take effect after being enabled, see [Solution](https://www.hikunpeng.com/document/detail/en/kunpengdbs/troubleshooting/trouble/boostkit_database_troublecase_029.html).
 
 - Method 2: Use the hint syntax.

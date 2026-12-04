@@ -155,7 +155,7 @@
     cd mysql-8.0.35
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >您也可以通过如下命令下载MySQL源码。
     >MySQL 8.0.25版本：
     >
@@ -186,7 +186,7 @@
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
     > ```bash
@@ -202,7 +202,7 @@
 
 3. 下载[MySQL线程池特性patch](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/boostdb-patch-release-20260330.zip)，解压后将code-threadpool-for-MySQL-8.0.patch上传至MySQL源码的根目录。该patch同时适用于MySQL 8.0.25、MySQL 8.0.30和MySQL 8.0.35版本。
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >您也可以通过如下命令下载MySQL线程池特性patch。
     >
     >```bash
@@ -261,7 +261,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 
 **使用线程池插件<a name="section1214343873111"></a>**
 
->![](public_sys-resources/icon_note.gif) **说明：** 
+>![](public_sys-resources/icon-note.gif) **说明：** 
 >安装线程池插件成功后，将产生一个新的连接器，线程池插件连接器。原始默认的连接器仍然保留并用于处理安装线程池插件前的连接的查询请求，线程池插件连接器则用于处理新的连接的查询请求。
 
 1. 线程池插件可以在补丁应用成功后直接编译安装使用，也可以编译成功后从编译路径下的plugin\_output\_directory/目录中拷贝文件thread\_pool.so到目标MySQL服务的plugin\_dir变量所指定的目录下，进行安装使用。
@@ -304,7 +304,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 
 2. 参考以下参数调优建议对MySQL线程池进行调整和优化。
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >数据库的配置文件默认路径为“/etc/my.cnf”。如果想要使用自定义的其他路径下的配置文件，可以通过--defaults-file选项指定，例如指定“/tmp/myconfig.txt”文件。
     >
     >```bash
@@ -327,7 +327,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 
 **卸载线程池插件<a name="section739416010357"></a>**
 
->![](public_sys-resources/icon_note.gif) **说明：** 
+>![](public_sys-resources/icon-note.gif) **说明：** 
 >执行uninstall plugin thread\_pool语句卸载线程池插件后，MySQL的连接器将切换回安装线程池之前的连接器，原先在线程池中的连接仍运行在线程池中，之后新建立的连接将运行在MySQL配置的连接器中，若卸载线程池时，线程池上仍有用户连接，线程池插件的状态将由ACTIVE状态变为DELETE状态（线程池插件卸载的过程状态），待线程池上的所有连接断开后，再执行uninstall plugin thread\_pool命令可立即完成线程池卸载，否则将在MySQL服务shutdown时才会完成卸载。
 
 1. 线程池插件的卸载方式如下：

@@ -83,7 +83,7 @@ For details about the function configuration, see [Parameters](#parameters).
     cd mysql-5.7.27
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >You can also download [mysql-boost-5.7.27.tar.gz](https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-boost-5.7.27.tar.gz) and save it to the target path, for example, `/home`.
 
 3. In the root directory of the source code, run the `git init` command to create Git management information.
@@ -94,7 +94,7 @@ For details about the function configuration, see [Parameters](#parameters).
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- If an error is reported when you run the `git add -A` command, run the `git config --global --add safe.directory /home/mysql-5.7.27` command as prompted.
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
 >
@@ -387,7 +387,7 @@ Run the following command to connect to the extra port (similar to the method of
 mysql --port='extra-port-number' --protocol=tcp
 ```
 
->![](public_sys-resources/icon_note.gif) **NOTE:**
+>![](public_sys-resources/icon-note.gif) **NOTE:**
 >If this parameter is set to `0` and new connections cannot be established because all worker threads are busy or locked when the thread pool feature is enabled, you can use the local connection for access on the system where the MySQL service is running.
 >
 >```bash

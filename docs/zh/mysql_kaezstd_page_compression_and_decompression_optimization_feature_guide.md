@@ -94,7 +94,7 @@ MySQL透明页压缩是MySQL InnoDB存储引擎提供的一种数据压缩技术
     cmake .. -DBUILD_CONFIG=mysql_release -DWITH_ZSTD=system -DCMAKE_INSTALL_PREFIX=/usr/local/mysql -DMYSQL_DATADIR=/data/mysql/data -DWITH_BOOST=/home/mysql-8.0.25/boost/boost_1_73_0
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >如果执行**cmake**命令后提示“Cannot find system zstd libraries”，请参见[合入MySQL KAEZstd页压缩解压缩优化Patch包时提示找不到zstd库的解决方法](#ZH-CN_TOPIC_0000002133806097)。
 
     按照《MySQL 移植指南》中的后续步骤，完成MySQL的编译和安装为止。

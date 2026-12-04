@@ -43,7 +43,7 @@ MySQL内存压缩特性主要由以下几个部分组成：
 |Percona|Percona-Server|5.7.44-53|[获取链接](https://github.com/percona/percona-server/archive/refs/tags/Percona-Server-5.7.44-53.tar.gz)|
 |内核补丁|内存压缩特性OS补丁|2个补丁文件|[获取链接](https://www.atomgit.com/openeuler/kernel/pull/24858)|
 
->![](../public_sys-resources/icon_note.gif) **说明：**
+>![](../public_sys-resources/icon-note.gif) **说明：**
 >
 >- 本特性依赖OS内核补丁能力，需先完成定制内核编译与安装。
 >- 文中使用`git am *.patch`合入补丁，要求两个内核补丁文件已放置在内核源码根目录或当前执行目录。
@@ -98,7 +98,7 @@ MySQL内存压缩特性主要由以下几个部分组成：
    yum install -y rpm-build openssl-devel bc rsync gcc gcc-c++ flex bison m4 dwarves ncurses-devel
    ```
 
-   >![](../public_sys-resources/icon_note.gif) **说明：**
+   >![](../public_sys-resources/icon-note.gif) **说明：**
    >部分环境在执行内核编译时，可能会因为缺少`rpm-build`、`bc`、`dwarves`、`ncurses-devel`等依赖而报错。建议在编译前先安装上述依赖包。
 
 8. 编译内核rpm包。
@@ -242,7 +242,7 @@ KSM只读统计接口用于观察合并效果。
    echo 1 > /sys/fs/cgroup/memory/ksm_test/memory.ksm
    ```
 
-   >![](../public_sys-resources/icon_note.gif) **说明：**
+   >![](../public_sys-resources/icon-note.gif) **说明：**
    >上述`mkdir`和`memory.ksm`配置在每次服务器重启后执行一次即可。
 
 5. 关闭原有swap。
