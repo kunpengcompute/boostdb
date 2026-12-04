@@ -19,23 +19,24 @@ BoostDB-Percona-5.7.44-53.aarch64.rpm基于Percona-Server-5.7.44-53源码，结�
 - 优化InnoDB元组比较的性能
 - 优化MVCC读视图数据结构
 - 新增查询计划缓存功能
-- binlog空间预分配和复用
-- binlog拆锁优化
-- binlog gtid unordered_map替换
+- Binlog空间预分配和复用
+- Binlog拆锁优化
+- Binlog gtid unordered_map替换
+- 细粒度锁优化特性
 
 ### BoostDB-Percona-8.0.43-34优化版
 
-BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结合鲲鹏处理器进行深度优化，集成以下性能优化补丁，覆盖硬件指令加速、binlog加速等多个方面，显著增强了Percona-8.0.43在鲲鹏服务器上的运行性能，在此基础上运用了鲲鹏GCC CFGO（Continuous Feature Guided Optimization）反馈优化特性，在8U规格下，Sysbench综合性能提升30%以上。
+BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结合鲲鹏处理器进行深度优化，集成以下性能优化补丁，覆盖硬件指令加速、Binlog加速等多个方面，显著增强了Percona-8.0.43在鲲鹏服务器上的运行性能，在此基础上运用了鲲鹏GCC CFGO（Continuous Feature Guided Optimization）反馈优化特性，在8U规格下，Sysbench综合性能提升30%以上。
 
 - 使用NEON指令集向量化处理字符集
 - 支持非对齐内存访问优化
 - 优化InnoDB元组比较的性能
-- binlog空间预分配
-- binlog拆锁优化
+- Binlog空间预分配
+- Binlog拆锁优化
 - Percona Thread Pool动态并发调度优化
 - MySQL redo文件复用优化
 - MySQL container aware优化
-- binlog组提交的两阶段解耦
+- Binlog组提交的两阶段解耦
 
 ## 环境要求<a name="ZH-CN_TOPIC_0000002518697732"></a>
 
