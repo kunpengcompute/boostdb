@@ -171,7 +171,7 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Th
     cd mysql-8.0.35
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >You can also run the following commands to download the MySQL source code.
     >For MySQL 8.0.25:
 >
@@ -202,7 +202,7 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Th
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
 >
     > ```bash
@@ -218,7 +218,7 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Th
 
 3. Download the [MySQL thread pool feature patch](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/boostdb-patch-release-20260330.zip), decompress the package, and upload `code-threadpool-for-MySQL-8.0.patch` to the root directory of the MySQL source code. This patch applies to MySQL 8.0.25, 8.0.30, and 8.0.35.
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >You can also run the following commands to download the MySQL thread pool feature patch.
 >
     >```bash
@@ -277,7 +277,7 @@ MySQL parameters are also called system variables, which are used to set service
 
 **Using the Thread Pool Plugin<a name="section1214343873111"></a>**
 
->![](public_sys-resources/icon_note.gif) **NOTE:**
+>![](public_sys-resources/icon-note.gif) **NOTE:**
 >After the thread pool plugin is successfully installed, a new connector is generated, that is, the thread pool plugin connector. The original default connector is retained and used to process query requests for connections established before the thread pool plugin is installed. The thread pool plugin connector is used to process query requests for new connections.
 
 1. After the patch is applied, directly compile and install the thread pool plugin. Alternatively, after the compilation is successful, copy the `thread_pool.so` file from the `plugin_output_directory/` directory in the compilation path to the directory specified by `plugin_dir` of the target MySQL, and then install the plugin.
@@ -286,7 +286,7 @@ MySQL parameters are also called system variables, which are used to set service
 
     - Method 1: Run the following SQL statement to install the thread pool plugin.
 
-        >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+        >![](public_sys-resources/icon-notice.gif) **NOTICE:**
         >The thread pool plugin installed using this method takes effect immediately.
 
         ```sql
@@ -301,7 +301,7 @@ MySQL parameters are also called system variables, which are used to set service
 
     - Method 2: Add the thread pool plugin information to the MySQL configuration file.
 
-        >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+        >![](public_sys-resources/icon-notice.gif) **NOTICE:**
         >After installing the thread pool plugin in this method, restart the database for the installation to take effect.
 
         ```bash
@@ -320,7 +320,7 @@ MySQL parameters are also called system variables, which are used to set service
 
 2. Adjust and tune the MySQL thread pool based on the following tuning suggestions.
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >The default path to the database configuration file is `/etc/my.cnf`. If you want to use a configuration file in another path, you can use the `--defaults-file` option to specify the configuration file, for example, `/tmp/myconfig.txt`.
 >
     >```bash
@@ -343,7 +343,7 @@ MySQL parameters are also called system variables, which are used to set service
 
 **Uninstalling the Thread Pool Plugin<a name="section739416010357"></a>**
 
->![](public_sys-resources/icon_note.gif) **NOTE:**
+>![](public_sys-resources/icon-note.gif) **NOTE:**
 >After the `uninstall plugin thread_pool` statement is executed to uninstall the thread pool plugin, MySQL is switched back to the original connector. The existing connections will be still running in the thread pool, and subsequent new connections will be running in the original MySQL connector. If there are still user connections in the thread pool when the thread pool plugin is being uninstalled, the status of the thread pool plugin changes from `ACTIVE` to `DELETE` (intermediate status of uninstalling the thread pool plugin). After all connections in the thread pool are terminated, run the `uninstall plugin thread_pool` command to uninstall the thread pool plugin; otherwise, the thread pool plugin uninstallation completes only when the MySQL service is shut down.
 
 1. Uninstall the thread pool plugin using either of the following methods:
@@ -364,7 +364,7 @@ MySQL parameters are also called system variables, which are used to set service
 
     - Method 2: If there is a parameter setting for loading the thread pool plugin in the configuration file, you can delete the setting after running the `UNINSTALL` command.
 
-        >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+        >![](public_sys-resources/icon-notice.gif) **NOTICE:**
         >After uninstalling the thread pool plugin in this method, restart the database for the uninstallation to take effect.
 
         ```bash
@@ -507,12 +507,12 @@ This parameter is used to provide finer-grained control over high-priority sched
 
 - `statements`: All individual statements enter the high-priority queue, regardless of the transaction status of the connection or the number of available high-priority tickets. This option can be used to prioritize sessions for specific connections.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Setting this parameter to `statements` globally essentially disables high-priority scheduling, since in this case all statements from all connections have the same priority.
 
 - `none`: The high-priority queue of a connection is disabled. Some connections (for example, the monitoring connection) may be insensitive to execution latency and may never occupy any server resources; otherwise, they would impact performance of other connections. Such connections do not really require high-priority scheduling. You can set their priority to `none` in the session scope.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Setting this parameter to `none` globally essentially disables high-priority scheduling, since in this case all statements from all connections have the same priority.
 
 #### thread_pool_high_prio_tickets<a name="EN-US_TOPIC_0000002550142871" id="thread_pool_high_prio_tickets"></a>

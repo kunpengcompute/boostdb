@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#191919"/>
+    </marker>
+    <style>
+      .title  { font: 700 26px "Microsoft YaHei","SimHei",sans-serif; fill:#31333D; }
+      .head   { font: 700 22px "Microsoft YaHei","SimHei",sans-serif; fill:#191919; }
+      .step   { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#191919; }
+      .skip   { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#8A8E97; }
+      .legend { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#4E5969; }
+      .term   { font: 400 18px "Microsoft YaHei","SimHei",sans-serif; fill:#FFFFFF; }
+      .done   { fill:#C2D5FE; }
+      .todo   { fill:#F2F3F5; stroke:#A9ADB5; stroke-width:1.5; stroke-dasharray:7 5; }
+      .edge   { stroke:#191919; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .line   { stroke:#191919; stroke-width:1.8; fill:none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="980" fill="#FFFFFF"/>
+  <text x="600" y="44" text-anchor="middle" class="title">MySQL Binlog组提交2PC解耦特性整体方案</text>
+
+  <circle cx="600" cy="86" r="26" fill="#686D75"/>
+  <text x="600" y="92" text-anchor="middle" class="term">开始</text>
+  <path d="M600 112 L600 134" class="edge"/>
+
+  <rect x="440" y="134" width="320" height="54" rx="6" class="done"/>
+  <text x="600" y="168" text-anchor="middle" class="step">客户端执行 COMMIT</text>
+  <path d="M600 188 L600 214" class="edge"/>
+
+  <rect x="370" y="214" width="460" height="54" rx="6" class="done"/>
+  <text x="600" y="248" text-anchor="middle" class="step">Server 事务协调器：模式判定</text>
+  <path d="M600 268 L600 292" class="line"/>
+
+  <path d="M320 292 L880 292" class="line"/>
+  <path d="M320 292 L320 322" class="edge"/>
+  <path d="M880 292 L880 322" class="edge"/>
+
+  <rect x="100" y="322" width="440" height="52" rx="6" fill="#E2E8F3"/>
+  <text x="320" y="355" text-anchor="middle" class="head">改造前（OFF）</text>
+
+  <rect x="660" y="322" width="440" height="52" rx="6" fill="#E8EFFF"/>
+  <text x="880" y="355" text-anchor="middle" class="head">改造后（WRITE_ONLY / DEFERRED）</text>
+
+  <path d="M320 374 L320 394" class="edge"/>
+  <path d="M880 374 L880 394" class="edge"/>
+
+  <rect x="100" y="394" width="440" height="74" rx="6" class="done"/>
+  <text x="320" y="439" text-anchor="middle" class="step">InnoDB prepare：redo write + fsync</text>
+
+  <rect x="660" y="394" width="440" height="74" rx="6" class="todo"/>
+  <text x="880" y="439" text-anchor="middle" class="skip">InnoDB prepare：跳过 redo fsync</text>
+
+  <path d="M320 468 L320 492" class="edge"/>
+  <path d="M880 468 L880 492" class="edge"/>
+
+  <rect x="100" y="492" width="440" height="74" rx="6" class="done"/>
+  <text x="320" y="536" text-anchor="middle" class="step">Binlog group commit：write + fsync</text>
+
+  <rect x="660" y="492" width="440" height="74" rx="6" class="done"/>
+  <text x="880" y="522" text-anchor="middle" class="step">Binlog group commit：write + fsync</text>
+  <text x="880" y="548" text-anchor="middle" class="step">持久化提交点</text>
+
+  <path d="M320 566 L320 590" class="line"/>
+  <path d="M880 566 L880 590" class="line"/>
+  <path d="M320 590 L880 590" class="line"/>
+  <path d="M600 590 L600 614" class="edge"/>
+
+  <rect x="390" y="614" width="420" height="58" rx="6" class="done"/>
+  <text x="600" y="651" text-anchor="middle" class="step">InnoDB commit（持久化 GTID）</text>
+
+  <path d="M600 672 L600 696" class="edge"/>
+  <rect x="430" y="696" width="340" height="54" rx="6" class="done"/>
+  <text x="600" y="730" text-anchor="middle" class="step">返回客户端</text>
+
+  <path d="M100 768 L1100 768" stroke="#E5E6EB" stroke-width="1.5" fill="none"/>
+  <text x="100" y="808" class="head">崩溃恢复</text>
+
+  <rect x="100" y="838" width="240" height="58" rx="6" class="done"/>
+  <text x="220" y="874" text-anchor="middle" class="step">实例重启</text>
+
+  <rect x="385" y="838" width="400" height="58" rx="6" class="done"/>
+  <text x="585" y="874" text-anchor="middle" class="step">redo recovery 与 binlog 比对</text>
+
+  <rect x="830" y="838" width="240" height="58" rx="6" class="done"/>
+  <text x="950" y="874" text-anchor="middle" class="step">事务状态补齐</text>
+
+  <path d="M340 867 L385 867" class="edge"/>
+  <path d="M785 867 L830 867" class="edge"/>
+  <path d="M1070 867 L1114 867" class="edge"/>
+
+  <circle cx="1140" cy="867" r="26" fill="#686D75"/>
+  <text x="1140" y="873" text-anchor="middle" class="term">完成</text>
+
+  <rect x="907" y="918" width="46" height="30" rx="5" class="todo"/>
+  <text x="969" y="940" class="legend">灰色虚线框代表跳过</text>
+</svg>

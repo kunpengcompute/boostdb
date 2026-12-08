@@ -68,7 +68,7 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
     yum install -y numactl numactl-devel numactl-libs
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     如果编译时未找到libnuma相关依赖，MySQL仍会正常编译，但本特性将无法生效。
 
 5. 以基于MySQL 8.0.20版本应用该特性为例，上传MySQL源码至“/home”目录下后，解压MySQL源码包并进入MySQL源码根目录。
@@ -87,7 +87,7 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
      > ```bash
@@ -115,7 +115,7 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
     git apply --whitespace=nowarn 0001-SCHED-AFFINITY.patch
     ```
 
-   >![](public_sys-resources/icon_note.gif) **说明：**
+   >![](public_sys-resources/icon-note.gif) **说明：**
    > 本步骤以基于MySQL 8.0.20版本应用该特性为例，如需基于其他版本应用特性，请按照实际补丁的名称修改以上命令。
 
     如果没有回显报错信息，则补丁应用成功。
@@ -153,7 +153,7 @@ MySQL NUMA调度优化特性以Patch补丁文件形式提供，该补丁基于My
          sched_affinity_purge_coordinator=31
          ```
 
-         >![](public_sys-resources/icon_note.gif) **说明：**
+         >![](public_sys-resources/icon-note.gif) **说明：**
          > 数据库的配置文件默认路径为“/etc/my.cnf”。也可以通过以下命令行指定defaults-file选项，其中“/tmp/myconfig.txt”表示指定配置文件的路径。
          >
          > ```bash

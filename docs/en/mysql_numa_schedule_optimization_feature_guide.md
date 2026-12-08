@@ -66,7 +66,7 @@ The MySQL NUMA scheduling tuning feature is provided as a patch file. This patch
     yum install -y numactl numactl-devel numactl-libs
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     MySQL can still be compiled even if the libnuma dependencies are not found during compilation. But this feature will not take effect.
 
 5. Upload the MySQL source package to the `/home` directory, decompress the source package, and go to the root directory of the MySQL source code. (Assume that the MySQL version is 8.0.20.)
@@ -85,7 +85,7 @@ The MySQL NUMA scheduling tuning feature is provided as a patch file. This patch
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
 >
      > ```bash
@@ -113,7 +113,7 @@ The MySQL NUMA scheduling tuning feature is provided as a patch file. This patch
     git apply --whitespace=nowarn 0001-SCHED-AFFINITY.patch
     ```
 
-   >![](public_sys-resources/icon_note.gif) **NOTE:**
+   >![](public_sys-resources/icon-note.gif) **NOTE:**
    > This step uses MySQL 8.0.20 as an example. If you want to apply this feature to other versions, modify the preceding commands based on the actual patch name.
 
     If no error information is displayed, the patch is successfully applied.
@@ -151,7 +151,7 @@ The MySQL NUMA scheduling tuning feature is provided as a patch file. This patch
          sched_affinity_purge_coordinator=31
          ```
 
-         >![](public_sys-resources/icon_note.gif) **NOTE:**
+         >![](public_sys-resources/icon-note.gif) **NOTE:**
          > The default path to the database configuration file is `/etc/my.cnf`. You can also run the following command to set the `defaults-file` option, where `/tmp/myconfig.txt` indicates the configuration file path.
 >
          > ```bash

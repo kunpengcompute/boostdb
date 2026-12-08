@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1140" viewBox="0 0 1200 1140">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#191919"/>
+    </marker>
+    <style>
+      .title  { font: 700 26px "Microsoft YaHei","SimHei",sans-serif; fill:#31333D; }
+      .step   { font: 400 19px "Microsoft YaHei","SimHei",sans-serif; fill:#191919; }
+      .term   { font: 400 18px "Microsoft YaHei","SimHei",sans-serif; fill:#FFFFFF; }
+      .done   { fill:#C2D5FE; }
+      .decide { fill:#FDE3C8; stroke:#E69138; stroke-width:1.8; }
+      .edge   { stroke:#191919; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .line   { stroke:#191919; stroke-width:1.8; fill:none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1140" fill="#FFFFFF"/>
+  <text x="600" y="44" text-anchor="middle" class="title">MySQL Binlog组提交2PC解耦崩溃恢复流程</text>
+
+  <circle cx="450" cy="88" r="26" fill="#686D75"/>
+  <text x="450" y="94" text-anchor="middle" class="term">开始</text>
+  <path d="M450 114 L450 132" class="edge"/>
+
+  <rect x="280" y="132" width="340" height="54" rx="6" class="done"/>
+  <text x="450" y="166" text-anchor="middle" class="step">实例崩溃后重新启动</text>
+  <path d="M450 186 L450 214" class="edge"/>
+
+  <rect x="280" y="214" width="340" height="54" rx="6" class="done"/>
+  <text x="450" y="248" text-anchor="middle" class="step">InnoDB redo recovery</text>
+  <path d="M450 268 L450 296" class="edge"/>
+
+  <rect x="280" y="296" width="340" height="54" rx="6" class="done"/>
+  <text x="450" y="330" text-anchor="middle" class="step">扫描 in-use binlog</text>
+  <path d="M450 350 L450 380" class="edge"/>
+
+  <path d="M450 380 L640 435 L450 490 L260 435 Z" class="decide"/>
+  <text x="450" y="442" text-anchor="middle" class="step">binlog 中有完整事务？</text>
+  <path d="M450 490 L450 540" class="edge"/>
+  <text x="470" y="522" class="step">是</text>
+
+  <path d="M450 540 L640 595 L450 650 L260 595 Z" class="decide"/>
+  <text x="450" y="602" text-anchor="middle" class="step">事务已在 InnoDB 提交？</text>
+  <path d="M450 650 L450 700" class="edge"/>
+  <text x="470" y="682" class="step">否</text>
+
+  <path d="M450 700 L640 755 L450 810 L260 755 Z" class="decide"/>
+  <text x="450" y="762" text-anchor="middle" class="step">事务处于 prepared 状态？</text>
+  <path d="M450 810 L450 840" class="edge"/>
+  <text x="470" y="832" class="step">否</text>
+
+  <rect x="280" y="840" width="340" height="54" rx="6" class="done"/>
+  <text x="450" y="874" text-anchor="middle" class="step">从 binlog 重放事务</text>
+  <path d="M450 894 L450 960" class="edge"/>
+
+  <path d="M640 435 L700 435" class="edge"/>
+  <text x="670" y="424" text-anchor="middle" class="step">否</text>
+  <rect x="700" y="408" width="360" height="54" rx="6" class="done"/>
+  <text x="880" y="442" text-anchor="middle" class="step">回滚未完成事务</text>
+
+  <path d="M640 595 L700 595" class="edge"/>
+  <text x="670" y="584" text-anchor="middle" class="step">是</text>
+  <rect x="700" y="568" width="360" height="54" rx="6" class="done"/>
+  <text x="880" y="602" text-anchor="middle" class="step">无需重放</text>
+
+  <path d="M640 755 L700 755" class="edge"/>
+  <text x="670" y="744" text-anchor="middle" class="step">是</text>
+  <rect x="700" y="728" width="360" height="54" rx="6" class="done"/>
+  <text x="880" y="762" text-anchor="middle" class="step">提交 prepared 事务</text>
+
+  <path d="M1060 435 L1120 435" class="line"/>
+  <path d="M1060 595 L1120 595" class="line"/>
+  <path d="M1060 755 L1120 755" class="line"/>
+  <path d="M1120 435 L1120 960" class="edge"/>
+
+  <rect x="200" y="960" width="960" height="58" rx="6" class="done"/>
+  <text x="680" y="997" text-anchor="middle" class="step">校验恢复结果</text>
+
+  <path d="M680 1018 L680 1060" class="edge"/>
+  <circle cx="680" cy="1086" r="26" fill="#686D75"/>
+  <text x="680" y="1092" text-anchor="middle" class="term">完成</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <title>Layer 1</title>
+  <!-- 背景 -->
+  <rect fill="#ffffff" height="1000" width="1600" y="0" x="0" id="bg"/>
+  <!-- 四周边框 -->
+  <line stroke-width="2" stroke="rgb(219, 219, 216)" y2="2" x2="1598" y1="2" x1="2" id="border_top"/>
+  <line stroke-width="2" stroke="rgb(219, 219, 216)" y2="998" x2="1598" y1="2" x1="1598" id="border_right"/>
+  <line stroke-width="2" stroke="rgb(219, 219, 216)" y2="998" x2="1598" y1="998" x1="2" id="border_bottom"/>
+  <line stroke-width="2" stroke="rgb(219, 219, 216)" y2="998" x2="2" y1="2" x1="2" id="border_left"/>
+  <!-- 标题 -->
+  <text text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28px" fill="#333333" y="80" x="798.23977" transform="matrix(1.08659 0 0 1.08659 -46.2939 -7.56289)" id="title">MySQL Plan Cache特性优化前后性能对比（Percona-Server 5.7.44-53）</text>
+  <!-- 网格线 -->
+  <line id="svg_1" stroke-width="2" stroke="rgb(129, 134, 140)" y2="900" x2="1400" y1="900" x1="300"/>
+  <line id="svg_2" stroke-width="2" stroke="rgb(129, 134, 140)" y2="760" x2="1400" y1="760" x1="300"/>
+  <line id="svg_3" stroke-width="2" stroke="rgb(129, 134, 140)" y2="620" x2="1400" y1="620" x1="300"/>
+  <line id="svg_4" stroke-width="2" stroke="rgb(129, 134, 140)" y2="480" x2="1400" y1="480" x1="300"/>
+  <line id="svg_5" stroke-width="2" stroke="rgb(129, 134, 140)" y2="340" x2="1400" y1="340" x1="300"/>
+  <line id="svg_6" stroke-width="2" stroke="rgb(129, 134, 140)" y2="200" x2="1400" y1="200" x1="300"/>
+  <!-- Y轴刻度 -->
+  <text id="svg_7" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20px" fill="#666666" y="907" x="260">0</text>
+  <text id="svg_8" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20px" fill="#666666" y="767" x="260">0.25</text>
+  <text id="svg_9" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20px" fill="#666666" y="627" x="260">0.5</text>
+  <text id="svg_10" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20px" fill="#666666" y="487" x="260">0.75</text>
+  <text id="svg_11" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20px" fill="#666666" y="347" x="260">1</text>
+  <text id="svg_12" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20px" fill="#666666" y="207" x="260">1.25</text>
+  <!-- 柱子 -->
+  <rect fill="#C1D3FE" height="560" width="100" y="340" x="575" id="bar_before"/>
+  <path id="bar_after" d="M925,312 L1025,312 L1025,900 L925,900 Z" fill="#5478F6" opacity="1"/>
+  <!-- 柱顶数值 -->
+  <text id="svg_13" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22px" fill="#333333" y="320" x="625">1</text>
+  <text style="cursor: move;" id="svg_14" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22px" fill="#333333" y="292" x="975">1.05</text>
+  <!-- 图例 -->
+  <rect id="svg_15" fill="#C1D3FE" height="30" width="39" y="918" x="568"/>
+  <text id="svg_16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16px" fill="#333333" y="941.82453" x="625.35381" transform="matrix(1.54754 0 0 1.54754 -342.762 -516.847)">优化前</text>
+  <rect id="svg_17" fill="#5478F6" height="30" width="39" y="918" x="916"/>
+  <text id="svg_18" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16px" fill="#333333" y="942.58474" x="850.22776" transform="matrix(1.54754 0 0 1.54754 -342.762 -516.847)">优化后</text>
+ </g>
+
+</svg>

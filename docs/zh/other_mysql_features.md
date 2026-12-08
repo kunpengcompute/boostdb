@@ -49,7 +49,7 @@ MySQL hash\_table\_locks优化特性以Patch补丁文件形式提供，该补丁
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
     > ```bash
@@ -124,7 +124,7 @@ purge coordinator线程持undo\_spaces\_lock写锁期间，DML前台线程阻塞
 
 MySQL undo\_spaces\_lock优化特性以Patch补丁文件形式提供，该补丁基于MySQL 8.0.20版本开发，并在Gitee社区开源，使用该特性前，需要先将Patch应用到MySQL源码中，再编译和安装MySQL。具体操作步骤如下：
 
->![](public_sys-resources/icon_note.gif) **说明：** 
+>![](public_sys-resources/icon-note.gif) **说明：** 
 >
 >- 优化特性以补丁文件形式提供，需在MySQL源码应用补丁后，编译安装MySQL。
 >- 补丁针对MySQL 8.0.20版本开发。
@@ -145,7 +145,7 @@ MySQL undo\_spaces\_lock优化特性以Patch补丁文件形式提供，该补丁
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
     > ```bash
@@ -263,7 +263,7 @@ MySQL线程计数器优化特性以Patch补丁文件形式提供，该补丁基�
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
     > ```bash

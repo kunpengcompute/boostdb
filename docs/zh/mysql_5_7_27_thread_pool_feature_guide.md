@@ -67,7 +67,7 @@
     cd mysql-5.7.27
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >您也可以通过下载[mysql-boost-5.7.27.tar.gz](https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-boost-5.7.27.tar.gz)并存放至目标路径，例如“/home”。
 
 3. 在源码根目录，使用git初始化命令来建立git管理信息。
@@ -78,7 +78,7 @@
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：** 
+    >![](public_sys-resources/icon-note.gif) **说明：** 
     >- 若执行**git add -A**时报错，请根据提示执行**git config --global --add safe.directory /home/mysql-5.7.27**命令。
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
@@ -298,12 +298,12 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 - transactions模式下，只有来自已启动事务的语句可以进入高优先级队列，具体取决于连接中当前可用的高优先级票据的数量。详细信息请参见[thread\_pool\_high\_prio\_tickets](#thread_pool_high_prio_tickets)。
 - statements模式下，所有单独的语句进入高优先级队列，与连接的事务状态和可用的高优先级票据的数量无关。该值可以用高优先级连接的Session。
 
-    >![](public_sys-resources/icon_notice.gif) **须知：** 
+    >![](public_sys-resources/icon-notice.gif) **须知：** 
     >若全局设置该值，等效于所有连接都是同等优先级，即没有优先级。
 
 - none模式下，禁用连接的高优先级队列。有些连接（例如：监视）可能对执行延迟不敏感，也可能从不分配服务器资源，否则会影响其他连接的性能。这些连接并不真正需要高优先级的调度，可对这些连接设置Session范围的优先级none。
 
-    >![](public_sys-resources/icon_notice.gif) **须知：** 
+    >![](public_sys-resources/icon-notice.gif) **须知：** 
     >若全局设置该参数为none，等效于所有连接都是同等优先级，即没有优先级。
 
 ### thread\_pool\_high\_prio\_tickets<a name="ZH-CN_TOPIC_0000002550182399" id="thread_pool_high_prio_tickets"></a>
@@ -368,7 +368,7 @@ MySQL的配置参数，也称为系统变量，可以用于调整数据库服务
 mysql --port='extra-port-number' --protocol=tcp
 ```
 
->![](public_sys-resources/icon_note.gif) **说明：** 
+>![](public_sys-resources/icon-note.gif) **说明：** 
 >若未启用该配置（配置值为0），且由于启用线程池特性时所有工作线程都处于忙碌状态或被锁定而无法建立新的连接时，还可在MySQL服务运行所在的系统上，使用本地连接接入。
 >
 >```bash

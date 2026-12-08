@@ -74,7 +74,7 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
         collation_server = utf8_unicode_ci
         ```
 
-         >![](public_sys-resources/icon_note.gif) **NOTE:**
+         >![](public_sys-resources/icon-note.gif) **NOTE:**
          >For Percona-Server 8.0.43-34, perform the following configurations:
          >
          > ```txt
@@ -99,7 +99,7 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
         collation_server = utf8mb4_unicode_ci
         ```
  
-        >![](public_sys-resources/icon_note.gif) **NOTE:**
+        >![](public_sys-resources/icon-note.gif) **NOTE:**
         >In addition to the preceding configurations, the following configuration is supported for Percona-Server 8.0.43-34:
         >
         > ```txt
@@ -121,7 +121,7 @@ The following uses Percona-Server 5.7.44-53 as an example to describe how to ins
     show table status from sbtest like 'sbtest%';
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >For details about how to access the client, see [Running MySQL](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_03_0013.html) in the *MySQL Porting Guide*.
 
     **Figure 1** Querying the character set and collation of the database<a name="fig1447410214484"></a><a id="querying-the-character-set-and-collation-of-the-database"></a>

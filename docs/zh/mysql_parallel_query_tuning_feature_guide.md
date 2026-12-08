@@ -23,7 +23,7 @@ MySQL并行查询优化方案，主要针对数据库的OLAP场景。OLAP场景�
     select {列名| Aggregate } from table where {=|>| < |>= |<= |like |between…and| in} group by {列名} having {列名}order by {列名| Aggregate } limit x
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >- 白名单格式中，**select**和**from**是必选项，**where**、**group by**、**having**、**order by**和**limit**都是可选项。
     >- Aggregate代表：sum min max avg count
 
@@ -33,7 +33,7 @@ MySQL并行查询优化方案，主要针对数据库的OLAP场景。OLAP场景�
     select {列名| Aggregate } from table1 table2 …  where {=|>| < |>= |<= |like |between…and| in} group by {列名} having {列名}order by {列名} limit x
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >- 白名单格式中，**select**和**from**是必选项，**where**、**group by**、**having**、**order by**和**limit**都是可选项。
     >- 如果查询是系统表、临时表、非innodb表、存储过程、串行化隔离级别，并行功能也不生效。
 
@@ -110,7 +110,7 @@ worker线程是由leader线程来启动创建的，根据并行度参数来控�
     |MySQL 8.0.20|[MySQL 8.0.20源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.20.tar.gz)|
     |MySQL 8.0.25|[MySQL 8.0.25源码包下载地址](https://github.com/mysql/mysql-server/archive/mysql-8.0.25.tar.gz)|
 
-    ![](public_sys-resources/icon_notice.gif) **须知：**
+    ![](public_sys-resources/icon-notice.gif) **须知：**
     从Github下载的代码没有包含boost文件夹，您可以从MySQL官网下载含有boost的源码并从中获取boost文件夹。在编译时需要用到该boost文件夹的路径。
 
 2. 参考[**表 2** MySQL不同版本Patch包说明](#MySQL不同版本Patch包说明)下载MySQL并行查询优化特性Patch包。
@@ -143,7 +143,7 @@ worker线程是由leader线程来启动创建的，根据并行度参数来控�
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >- 一般情况下，系统自带git，若需要安装git，请先参见《[MySQL 移植指南](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengdbs_02_0002.html)》中配置Yum源相关内容，再执行如下命令安装git。
     >
     > ```bash
@@ -213,7 +213,7 @@ worker线程是由leader线程来启动创建的，根据并行度参数来控�
 
     可以根据实际情况调整parallel\_cost\_threshold参数的值，如果设置为0，则所有查询都会使用并行；如果设置为非0，则只有查询语句的代价估值大于该值的查询才会使用并行。
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >如果启用MySQL并行查询优化特性后，发现没有生效，请参见[启用MySQL并行查询优化特性后发现没有生效的解决方法](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/troubleshooting/trouble/boostkit_database_troublecase_029.html)解决。
 
 - 方式二：使用**Hint**语法。

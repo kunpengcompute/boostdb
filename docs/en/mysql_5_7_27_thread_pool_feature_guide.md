@@ -83,7 +83,7 @@ For details about the function configuration, see [Parameters](#parameters).
     cd mysql-5.7.27
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >You can also download [mysql-boost-5.7.27.tar.gz](https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-boost-5.7.27.tar.gz) and save it to the target path, for example, `/home`.
 
 3. In the root directory of the source code, run the `git init` command to create Git management information.
@@ -94,7 +94,7 @@ For details about the function configuration, see [Parameters](#parameters).
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- If an error is reported when you run the `git add -A` command, run the `git config --global --add safe.directory /home/mysql-5.7.27` command as prompted.
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
 >
@@ -317,12 +317,12 @@ This parameter is used to provide finer-grained control over high-priority sched
 
 - `statements`: All individual statements enter the high-priority queue, regardless of the transaction status of the connection or the number of available high-priority tickets. This option can be used to prioritize sessions for specific connections.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Setting this parameter to `statements` globally essentially disables high-priority scheduling, since in this case all statements from all connections have the same priority.
 
 - `none`: The high-priority queue of a connection is disabled. Some connections (for example, the monitoring connection) may be insensitive to execution latency and may never occupy any server resources; otherwise, they would impact performance of other connections. Such connections do not really require high-priority scheduling. You can set their priority to `none` in the session scope.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Setting this parameter to `none` globally essentially disables high-priority scheduling, since in this case all statements from all connections have the same priority.
 
 ### thread_pool_high_prio_tickets<a name="EN-US_TOPIC_0000002550182399" id="thread_pool_high_prio_tickets"></a>
@@ -387,7 +387,7 @@ Run the following command to connect to the extra port (similar to the method of
 mysql --port='extra-port-number' --protocol=tcp
 ```
 
->![](public_sys-resources/icon_note.gif) **NOTE:**
+>![](public_sys-resources/icon-note.gif) **NOTE:**
 >If this parameter is set to `0` and new connections cannot be established because all worker threads are busy or locked when the thread pool feature is enabled, you can use the local connection for access on the system where the MySQL service is running.
 >
 >```bash

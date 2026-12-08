@@ -72,7 +72,7 @@
         collation_server = utf8_unicode_ci
         ```
 
-         >![](public_sys-resources/icon_note.gif) **说明：**
+         >![](public_sys-resources/icon-note.gif) **说明：**
          >在Percona-Server 8.0.43-34中则进行以下配置：
          >
          > ```txt
@@ -97,7 +97,7 @@
         collation_server = utf8mb4_unicode_ci
         ```
  
-        >![](public_sys-resources/icon_note.gif) **说明：**
+        >![](public_sys-resources/icon-note.gif) **说明：**
         >Percona-Server 8.0.43-34中除支持以上配置外，另外支持以下配置：
         >
         > ```txt
@@ -119,7 +119,7 @@
     show table status from sbtest like 'sbtest%';
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >进入客户端的操作请参见《MySQL移植指南》的[运行MySQL](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_03_0013.html)章节。
 
     **图 1** 查询数据库字符集、字符序<a name="fig1447410214484"></a><a id="查询数据库字符集、字符序"></a>

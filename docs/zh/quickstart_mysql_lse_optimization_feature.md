@@ -10,7 +10,7 @@ LSE（Large System Extensions，大系统扩展）是专为现代多核、高并
 
 本文以Percona\-Server 5.7.44\-53为例，指导用户通过"获取RPM包 → 安装 → 启动数据库 → 性能对比验证"的流程，快速上手使用MySQL LSE优化特性。使能本特性后，Sysbench 8U16G规格下256并发综合性能（只读、读写、只写）可提升约5%。
 
-> ![引出说明信息的图标](public_sys-resources/icon_note.gif)**说明**
+> ![引出说明信息的图标](public_sys-resources/icon-note.gif)**说明**
 >
 > * Percona Server是一款与MySQL完全兼容的独立数据库产品，本特性以BoostDB RPM包形式提供，安装后默认已使能LSE优化。
 > * 多核、原子锁争抢严重的场景下，也可在GCC编译选项中添加`-march=armv8-a+lse`选项，从源码层面使能LSE特性。
@@ -44,7 +44,7 @@ LSE（Large System Extensions，大系统扩展）是专为现代多核、高并
 |主要安装包|可选（二选一）|8.0 版本RPM包|BoostDB-Percona-8.0.43-34.aarch64.rpm|[Percona\-Server 8.0.43\-34](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-patch-release/BoostDB-Percona-8.0.43-34.aarch64.rpm)|`a4ca947b6b8923316f17226e3de3c3212374fc510ec1bf7bcd4d532223248727` |
 |基线安装包|可选（二选一）|未内置LSE优化特性的Percona Server8.0.43-34基线RPM包（aarch64），用于与BoostDB-Percona-8.0.43-34做基线对比|BoostDB-Percona-8.0.43-34.aarch64.rpm|[Percona\-Server 8.0.43\-34基线RPM](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-8.0.43-34-v2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|`df1c4306ea7b8980889b103a43ac6c5b99efb904234b8b03c7fdf46f694b3d43` |
 
->![](./public_sys-resources/icon_note.gif) **说明：**
+>![](./public_sys-resources/icon-note.gif) **说明：**
 以上SHA256值根据对应Release下载的RPM文件计算得出。优化包与基线包虽然文件名相同，但来自不同的Release标签，下载时应分别保存，避免文件覆盖或校验值混用。
 
 #### 发布包完整性校验
@@ -90,7 +90,7 @@ LSE（Large System Extensions，大系统扩展）是专为现代多核、高并
 
     安装完成后，默认安装目录位于"/usr/local/mysql"。
 
-    > ![说明](public_sys-resources/icon_note.gif) **说明**
+    > ![说明](public_sys-resources/icon-note.gif) **说明**
     >
     > 安装过程中，如果存在已安装依赖包但rpm相关检验不通过的情况，使用`--nodeps`跳过依赖检查。
     >
@@ -126,7 +126,7 @@ LSE（Large System Extensions，大系统扩展）是专为现代多核、高并
     mysql -uroot -p -S /data/mysql/run/mysql.sock
     ```
 
-    > ![说明](public_sys-resources/icon_note.gif) **说明**
+    > ![说明](public_sys-resources/icon-note.gif) **说明**
     > 上述命令中的安装路径、socket路径以my.cnf中的实际配置为准；如遇初始化或启动失败，请参见第 4 章"常见问题（FAQ）"。
 
 ### 安装验证

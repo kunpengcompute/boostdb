@@ -21,7 +21,7 @@
       font-size="28px"
       font-family="Microsoft YaHei, PingFang SC, sans-serif"
       text-anchor="middle">
-      MySQL Plan Cache特性优化前后性能对比
+      MySQL Plan Cache特性优化前后性能对比（Percona-Server 8.0.43-34）
     </text>
 
     <!-- 网格线 -->

@@ -1,5 +1,7 @@
 # BoostDB-Percona 安装指南
 
+本文档介绍BoostDB-Percona的安装流程，涵盖环境要求、发布包完整性校验、BoostDB-Percona特性安装与故障排除，适用于在鲲鹏服务器上部署BoostDB-Percona的用户。
+
 ## 简介
 
 ### BoostDB-Percona-5.7.44-53优化版
@@ -17,22 +19,24 @@ BoostDB-Percona-5.7.44-53.aarch64.rpm基于Percona-Server-5.7.44-53源码，结�
 - 优化InnoDB元组比较的性能
 - 优化MVCC读视图数据结构
 - 新增查询计划缓存功能
-- binlog空间预分配和复用
-- binlog拆锁优化
-- binlog gtid unordered_map替换
+- Binlog空间预分配和复用
+- Binlog拆锁优化
+- Binlog gtid unordered_map替换
+- 细粒度锁优化特性
 
 ### BoostDB-Percona-8.0.43-34优化版
 
-BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结合鲲鹏处理器进行深度优化，集成以下性能优化补丁，覆盖硬件指令加速、binlog加速等多个方面，显著增强了Percona-8.0.43在鲲鹏服务器上的运行性能，在此基础上运用了鲲鹏GCC CFGO（Continuous Feature Guided Optimization）反馈优化特性，在8U规格下，Sysbench综合性能提升30%以上。
+BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结合鲲鹏处理器进行深度优化，集成以下性能优化补丁，覆盖硬件指令加速、Binlog加速等多个方面，显著增强了Percona-8.0.43在鲲鹏服务器上的运行性能，在此基础上运用了鲲鹏GCC CFGO（Continuous Feature Guided Optimization）反馈优化特性，在8U规格下，Sysbench综合性能提升30%以上。
 
 - 使用NEON指令集向量化处理字符集
 - 支持非对齐内存访问优化
 - 优化InnoDB元组比较的性能
-- binlog空间预分配
-- binlog拆锁优化
+- Binlog空间预分配
+- Binlog拆锁优化
 - Percona Thread Pool动态并发调度优化
 - MySQL redo文件复用优化
 - MySQL container aware优化
+- Binlog组提交的两阶段解耦
 
 ## 环境要求<a name="ZH-CN_TOPIC_0000002518697732"></a>
 
@@ -48,13 +52,13 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
 |项目|版本|获取地址|
 |--|--|--|
-|操作系统|openEuler 22.03 LTS SP4|[获取链接](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
-|Percona|Percona-Server 5.7.44-53|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-5.7.44-53-v3/BoostDB-Percona-5.7.44-53.aarch64.rpm)|
-|Percona|Percona-Server 8.0.43-34|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-8.0.43-34-v2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|
+|操作系统|openEuler 22.03 LTS SP4|[openEuler 22.03 LTS SP4系统镜像下载](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|Percona|Percona-Server 5.7.44-53|[BoostDB-Percona-5.7.44-53.aarch64.rpm下载](https://gitcode.com/boostkit/boostdb/releases/download/26.2/BoostDB-Percona-5.7.44-53.aarch64.rpm)|
+|Percona|Percona-Server 8.0.43-34|[BoostDB-Percona-8.0.43-34.aarch64.rpm下载](https://gitcode.com/boostkit/boostdb/releases/download/26.2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|
 
 ## 发布包完整性校验
 
->![](./public_sys-resources/icon_note.gif) **说明：**
+>![](./public_sys-resources/icon-note.gif) **说明：**
 >本章节以AArch64架构的5.7.44发布包完整性校验为例，其他版本发布包完整性校验的操作方法相同。
 
 ### 简介
@@ -81,7 +85,7 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
     windows执行命令如下：
 
-    ```bash
+    ```bat
     certutil -hashfile BoostDB-Percona-5.7.44-53.aarch64.rpm SHA256
     ```
 
@@ -91,7 +95,7 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
     如果校验值一致说明rpm包文件完整，如果校验值不一致则可以确认文件完整性已被破坏，需要重新获取。
 
-## 安装boostdb特性<a name="ZH-CN_TOPIC_0000002550177571"></a>
+## 安装BoostDB-Percona特性<a name="ZH-CN_TOPIC_0000002550177571"></a>
 
 以下步骤同时适用于Percona-Server 5.7.44-53和Percona-Server 8.0.43-34，请根据实际版本选择对应分支命令。
 
@@ -101,21 +105,21 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
     - Percona-Server 5.7.44-53：
 
-    ```bash
-    cd /home
-    rpm -ivh BoostDB-Percona-5.7.44-53.aarch64.rpm
-    ```
+        ```bash
+        cd /home
+        rpm -ivh BoostDB-Percona-5.7.44-53.aarch64.rpm
+        ```
 
     - Percona-Server 8.0.43-34：
 
-    ```bash
-    cd /home
-    rpm -ivh BoostDB-Percona-8.0.43-34.aarch64.rpm
-    ```
+        ```bash
+        cd /home
+        rpm -ivh BoostDB-Percona-8.0.43-34.aarch64.rpm
+        ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >安装过程中，如果存在已安装依赖包但rpm相关检验不通过的情况，使用--nodeps跳过依赖检查，即执行如下命令。
->
+    >
     >```bash
     >rpm -ivh BoostDB-Percona-5.7.44-53.aarch64.rpm --nodeps
     >rpm -ivh BoostDB-Percona-8.0.43-34.aarch64.rpm --nodeps
@@ -163,7 +167,7 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
 5. 在同一终端会话中重新启动MySQL（需继承上述环境变量）。
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >上述export方式仅对当前会话生效，关闭终端后失效，不会修改系统默认libstdc++.so.6。
 
 ## 安全检查与加固<a name="ZH-CN_TOPIC_0000002518537816"></a>
@@ -174,4 +178,10 @@ ASLR（Address Space Layout Randomization，地址空间布局随机化）是一
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/zh_cn_image_0000002518697736.png)
+![安全检查与加固章节执行echo命令将randomize_va_space设为2开启完全随机化的操作示意图](figures/zh_cn_image_0000002518697736.png)
+
+## 修订记录
+
+|文档版本 | 发布日期 | 修改说明 |
+| --------| -------- | -------- |
+|01| 2026-09-30 | 第一次正式发布。 |

@@ -49,7 +49,7 @@ The MySQL hash_table_locks tuning feature is provided as a patch file. This patc
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE**
+    >![](public_sys-resources/icon-note.gif) **NOTE**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
     >
     > ```bash
@@ -124,7 +124,7 @@ After the patch is applied, recompile the MySQL database and configure system va
 
 The MySQL undo_spaces_lock tuning feature is provided as a patch file. This patch is developed based on MySQL 8.0.20 and is open-sourced in the Gitee community. Before using this feature, apply the patch to the MySQL source code, and then compile and install MySQL. The detailed procedure is as follows:
 
->![](public_sys-resources/icon_note.gif) **NOTE:**
+>![](public_sys-resources/icon-note.gif) **NOTE:**
 >
 >- The optimization feature is provided in a patch. Apply the patch in the MySQL source code, and then compile and install the MySQL database.
 >- The patch is developed for MySQL 8.0.20.
@@ -152,7 +152,7 @@ The MySQL undo_spaces_lock tuning feature is provided as a patch file. This patc
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
 >
     > ```bash
@@ -269,7 +269,7 @@ The MySQL thread counter tuning feature is provided as a patch file. This patch 
     git commit -m "Initial commit"
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >- Generally, Git is provided by the system. If not, configure the Yum repository by following instructions in [MySQL Porting Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/ecosystemEnable/MySQL/kunpengmysql8017_02_0001.html) and then install Git.
     >
     > ```bash

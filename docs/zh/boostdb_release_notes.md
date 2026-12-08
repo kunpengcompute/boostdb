@@ -1,12 +1,119 @@
 # 版本说明书
 
+## 26.3.0
+
+### 修改记录
+
+| 文档版本 | 发布日期       | 修改说明                                                                                                        |
+| ---- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 01   | 2026-12-30 | 第一次正式发布。 <br>- 首次发布针对Percona 5.7.44-53的MySQL Plan Cache特性。 <br>- 首次发布MySQL Binlog组提交的两阶段解耦特性。<br>- 首次发布MySQL内存压缩优化特性。 |
+
+### 版本配套说明
+
+#### 产品版本信息
+
+| 产品名称      | 产品版本     |
+| --------- | -------- |
+| Kunpeng BoostKit | 26.3.0 |
+
+#### 软件版本配套说明
+
+| 特性名称                  | 软件类型    | 版本                                                              |
+| --------------------- | ------- | --------------------------------------------------------------- |
+| MySQL Plan Cache      | OS      | openEuler 24.03 LTS SP3、openEuler 22.03 LTS SP4                 |
+| MySQL Plan Cache      | Percona | Percona-Server 5.7.44-53                                        |
+| MySQL Plan Cache      | Boost   | boost_1_59_0                                                    |
+| MySQL Plan Cache      | Patch   | 0001-add-plan-cache-to-improve-select-performance-mysql57.patch |
+| MySQL Binlog组提交的两阶段解耦 | OS      | openEuler 22.03 LTS SP4、openEuler 24.03 LTS SP3                 |
+| MySQL Binlog组提交的两阶段解耦 | Percona | Percona-Server 8.0.43-34                                        |
+| MySQL Binlog组提交的两阶段解耦 | Boost   | boost_1_77_0                                                    |
+| MySQL Binlog组提交的两阶段解耦 | Patch   | 0001-feat-add-deferred-redo-flush-at-prepare.patch              |
+| MySQL内存压缩优化           | OS      | openEuler内核6.6.0-184.0.0.166                                    |
+| MySQL内存压缩优化           | Percona | Percona-Server 5.7.44-53                                        |
+
+#### 硬件版本配套说明
+
+| 特性名称                                   | 硬件项目 | 要求说明                          |
+| -------------------------------------- | ---- | ----------------------------- |
+| MySQL Plan Cache、MySQL Binlog组提交的两阶段解耦 | 处理器  | 鲲鹏920处理器、鲲鹏920新型号处理器、鲲鹏950处理器 |
+| MySQL内存压缩优化                            | 处理器  | 鲲鹏920新型号处理器                   |
+
+#### 病毒扫描结果
+
+不涉及软件包发布，不涉及病毒扫描。
+
+### 版本使用注意事项
+
+MySQL内存压缩优化依赖目标内核扩展，指南中的控制组配置要求使用cgroup v1内存控制器，不能直接用于仅提供cgroup v2的环境。相关操作系统参数可能影响其他进程，需按指南配置并验证。zram压缩后的数据仍占用物理内存，Buffer Pool（InnoDB缓冲池）大小应结合实际内存占用、压缩效果和业务延迟确定，不能根据zram设备容量保证不会发生内存不足。
+
+### 版本说明
+
+#### 更新说明
+
+##### MySQL Plan Cache
+
+Prepared Statement在执行时通常仍需完成优化并生成执行计划。对于热点SQL，重复优化会增加CPU开销，影响OLTP场景下的语句执行性能。
+
+本版本增加针对Percona 5.7.44-53的MySQL Plan Cache优化。对于满足条件的Prepared Statement `SELECT`语句，该特性会缓存首次执行生成的执行计划，后续执行`EXECUTE`时优先复用已缓存的执行计划，减少重复优化和执行计划生成开销。该特性仅缓存执行计划，不缓存查询结果。
+
+本版本新增以下GLOBAL/SESSION参数，均支持运行期修改，不需要重启实例：
+
+|参数|默认值|说明|
+|--|--|--|
+|plan_cache|ON|控制是否开启Plan Cache。设置为OFF后，不再建立或复用缓存计划，回退至原生优化和执行流程。|
+|plan_cache_allow_change_ratio|0.2|设置表记录数变化导致缓存计划失效的比例阈值。设置为0时，不因表记录数变化使缓存计划失效。|
+
+SET GLOBAL设置后续新会话的默认值，SET SESSION设置当前会话的值。
+
+##### MySQL Binlog组提交的两阶段解耦
+
+Percona Server原有提交路径在Binlog组提交的prepare阶段逐事务同步持久化InnoDB redo，与随后Binlog的成组持久化形成重复同步屏障，增加事务提交时延。
+
+本版本增加Percona redo defer fsync优化。对于满足条件的普通DML，允许在prepare阶段延迟redo持久化，由后续Binlog同步持久化提供事务最终确认；崩溃恢复时根据Binlog补齐InnoDB中未持久化的事务。对于DDL、atomic DDL和外部XA等不能通过该路径恢复的事务，仍强制执行redo同步持久化。
+
+本版本新增以下GLOBAL参数，支持运行期修改，不需要重启实例：
+
+|参数|默认值|说明|
+|--|--|--|
+|innodb_redo_flush_at_prepare|OFF|控制prepare阶段redo刷盘方式。设置为OFF时执行redo write和fsync；设置为WRITE_ONLY时写入操作系统页缓存但不执行fsync；设置为DEFERRED时由后台线程负责redo write和fsync。|
+
+将innodb_redo_flush_at_prepare设置为OFF后，恢复prepare阶段同步持久化redo的原有行为。
+
+##### MySQL内存压缩优化
+
+物理内存减配后，按原比例缩小InnoDB缓冲池会减少可缓存的数据，直接扩大缓冲池又可能引起内存回收、换页及内存不足。
+
+本版本新增面向Percona-Server 5.7.44-53的MySQL内存压缩优化特性。通过KSM（内核同页合并）共享零页，通过zram（内存压缩块设备）以zstd算法压缩换出的匿名页，减少实际内存占用，为扩大缓冲池腾出空间。同时结合NUMA（非一致性内存访问）分配优化，在允许节点范围内优先尝试未在后台回收的节点，并通过代码段大页减少指令地址转换开销。
+
+该特性通过操作系统内核及参数配置使能，不新增MySQL系统变量。指南提供物理内存从768GB减配到512GB、缓冲池从576GB调整为460GB的配置示例，其他环境需根据实际内存占用和业务压测确定配置。
+
+#### 已解决的问题
+
+无
+
+#### 遗留问题
+
+无
+
+### 版本配套文档
+
+| 文档名称                         | 内容简介                                                | 交付形式 |
+| ---------------------------- | --------------------------------------------------- | ---- |
+| 《MySQL Plan Cache 特性指南》      | 本文档提供MySQL Plan Cache特性的环境要求、特性使能指导和使用说明。           | 开源仓  |
+| 《MySQL Binlog组提交的两阶段解耦 特性指南》 | 本文提供MySQL Binlog组提交的两阶段解耦特性的环境要求、特性使能指导和使用说明。       | 开源仓  |
+| 《MySQL内存压缩优化 特性指南》           | 本文档提供MySQL内存压缩优化特性的环境要求、内核安装、操作系统参数配置和MySQL配置与验证说明。 | 开源仓  |
+
+### 获取文档的方法<a name="ZH-CN_TOPIC_0000002544372643"></a>
+
+您可以通过访问[开源仓](https://gitcode.com/boostkit/boostdb/tree/master/docs)浏览和获取相关文档。
+
 ## 26.2.RC1
 
 ### 修改记录
 
 | 文档版本 | 发布日期       | 修改说明                                                                                                                                 |
 | ---- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 01   | 2026-09-30 |第一次正式发布。<br>- 首次发布Percona Thread Pool动态并发调度优化特性。<br>- 首次发布MySQL redo文件复用优化特性。<br>- 首次发布MySQL container aware优化特性。 |
+| 01   | 2026-09-30 |- 首次发布Percona Thread Pool动态并发调度优化特性。<br>- 首次发布MySQL redo文件复用优化特性。<br>- 首次发布MySQL container aware优化特性。 |
 
 ### 版本配套说明
 
@@ -20,11 +127,13 @@
 
 |特性名称|软件类型|版本|
 |--|--|--|
-|Percona Thread Pool动态并发调度优化、MySQL redo文件复用优化、MySQL container aware优化|OS|openEuler 22.03 LTS SP4、openEuler 24.03 LTS SP3|
-|Percona Thread Pool动态并发调度优化、MySQL redo文件复用优化、MySQL container aware优化|Percona|Percona-Server 8.0.43-34|
+|Percona Thread Pool动态并发调度优化|OS|openEuler 22.03 LTS SP4|
+|Percona Thread Pool动态并发调度优化|Percona|Percona-Server 8.0.43-34|
 |Percona Thread Pool动态并发调度优化|Patch|0001-WL-16484-InnoDB-container-aware-cgroup-memory-limit.patch<br>0002-adjust-threadpool-concurrency-using-scheduler-statis.patch|
-|MySQL redo文件复用优化|Patch|0001-add-support-for-reusing-unused-redo-log-files-during.patch|
-|MySQL container aware优化|Patch|0001-WL-16484-InnoDB-container-aware-cgroup-memory-limit.patch<br>0002-improve-container-aware-resource-detection-extra.patch|
+|MySQL redo文件复用优化|OS|openEuler 22.03 LTS SP4、openEuler 24.03 LTS SP3|
+|MySQL redo文件复用优化|Percona|Percona-Server 8.0.43-34|
+|MySQL container aware优化|OS|openEuler 22.03 LTS SP4、openEuler 24.03 LTS SP3|
+|MySQL container aware优化|Percona|Percona-Server 8.0.43-34|
 
 #### 硬件版本配套说明
 
@@ -87,7 +196,7 @@ Percona Server原有线程池不会根据进程CPU使用率和上下文切换频
 |--|--|--|
 |《Percona Thread Pool动态并发调度优化 特性指南》|提供当前特性的环境要求、特性使能指导。|开源仓|
 |《MySQL redo文件复用优化 特性指南》|提供当前特性的环境要求、特性使能指导。|开源仓|
-|《MySQL container aware优化 特性指南》|提供当前特性的环境要求、特性使能指导。|开源仓|
+|《MySQL container aware特性指南》|提供当前特性的环境要求、特性使能指导。|开源仓|
 
 ### 获取文档的方法<a name="ZH-CN_TOPIC_0000002544372643"></a>
 
@@ -167,7 +276,7 @@ Percona Server原有线程池不会根据进程CPU使用率和上下文切换频
 
 |文档名称|内容简介|交付形式|
 |--|--|--|
-|《MySQL事务锁优化 特性指南》|本文档提供MySQL事务锁优化特性的环境要求、安装步骤和使用说明。|开源仓|
+|《MySQL事务锁优化 特性指南》|提供MySQL事务锁优化特性的环境要求、安装步骤和使用说明。|开源仓|
 |《MySQL Plan Cache 特性指南》|本文档提供MySQL Plan Cache特性的环境要求、特性使能指导和使用说明。|开源仓|
 |《MySQL字符集处理SIMD优化 特性指南》|本文档提供MySQL字符集处理SIMD优化特性的环境要求、特性使能指导和使用说明。|开源仓|
 
@@ -202,7 +311,7 @@ Percona Server原有线程池不会根据进程CPU使用率和上下文切换频
 
 | 特性名称          | 硬件项目          | 要求说明                                      |
 | ------------- | ------------- | ----------------------------------------- |
-| MySQL LSE优化、MySQL rec_get_offsets优化     | 处理器           | 鲲鹏920系列处理器、鲲鹏950处理器                    |
+| MySQL LSE优化、MySQL rec_get_offsets优化     | 处理器           | - 鲲鹏920系列处理器<br>- 鲲鹏950处理器                    |
 
 #### 病毒扫描结果
 
@@ -241,7 +350,7 @@ Percona Server原有线程池不会根据进程CPU使用率和上下文切换频
 
 ### 获取文档的方法<a name="ZH-CN_TOPIC_0000002544372643"></a>
 
-您可以通过访问[开源仓](https://gitcode.com/boostkit/boostdb/tree/master/docs/zh)浏览和获取相关文档。
+您可以通过访问[开源仓](https://gitcode.com/boostkit/boostdb/tree/master/docs)浏览和获取相关文档。
 
 ## 25.3.0
 

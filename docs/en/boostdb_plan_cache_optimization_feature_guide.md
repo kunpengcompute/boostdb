@@ -86,7 +86,7 @@ The following steps apply only to Percona-Server 8.0.43-34.
 
 ## Feature Usage<a id="EN-US_TOPIC_0000002295815685"></a>
 
-> ![](public_sys-resources/icon_note.gif) **NOTE:**
+> ![](public_sys-resources/icon-note.gif) **NOTE:**
 > The MySQL plan cache feature uses the session-level parameter `plan_cache` to control whether to enable the plan cache; `plan_cache_allow_change_ratio` to control the threshold for cached plan invalidation caused by changes in the number of table records; and `Cached_plan_count`, `Cached_plan_hits`, and `Cached_plan_invalidations` to observe the number of cached plans, number of cached plan hits, and number of cached plan invalidations, respectively.
 >
 > - `plan_cache` indicates whether to enable the execution plan cache. The value is of the Boolean type (`ON` or `OFF`). The default value is `ON`.

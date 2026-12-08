@@ -270,7 +270,7 @@ Before configuring KOVAE, you are advised to understand the impact of KOVAE on t
     - CPU usage will increase. The extent depends on the combined impact of `kovae_threadpool_size`, `kovae_parallel_threads`, the available number of CPUs, and the number of SQL statements being executed on KOVAE.
     - Memory usage will increase. The maximum memory usage when executing a single SQL statement ≈ (Total number of parallel operators related to the SQL statement + Number of operators × Data queue size) × 1,024 rows × Size of data in a single row.
 
-        >![](public_sys-resources/icon_note.gif) **NOTE:**
+        >![](public_sys-resources/icon-note.gif) **NOTE:**
         >The default maximum number of lines that can be processed in a batch is 1,024.
 
     - The occupied drive space may increase. If the amount of data stored by the Join, Sort, Materialize, and Agg operators exceeds the specified value, data is flushed to drives and cached in the drive space. In addition, based on the configured log level, KOVAE outputs logs to the MySQL error log file or performs standard log output in the background.
@@ -456,7 +456,7 @@ KOVAE can be loaded to the MySQL service by modifying the `my.cnf` configuration
 
     Install the KOVAE plugin in either of the following ways.
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >To prevent buffer overflow attacks, you are advised to use the address space layout randomization (ASLR) technology to randomize the layout of linear areas such as the heap, stack, and shared library mapping to make it more difficult for attackers to predict target addresses and locate code. This technology can be applied to heaps, stacks, and memory mapping areas (mmap base addresses, shared libraries, and vDSO pages).
     >Run the following command to enable ASLR:
 >
@@ -534,7 +534,7 @@ After KOVAE is installed, you need to enable KOVAE in the database and ensure th
 
 4. Load the target table to KOVAE, so that the SQL statements related to the target table can be executed in KOVAE. `t1` indicates the name of the target table. Change it based on actual requirements.
 
-    >![](public_sys-resources/icon_notice.gif) **NOTICE:**
+    >![](public_sys-resources/icon-notice.gif) **NOTICE:**
     >Each table needs to be configured only once. The target table needs to be loaded to KOVAE again after the MySQL service is restarted.
 
     ```sql
@@ -674,7 +674,7 @@ For details about the configuration and operation of standard MySQL plugins, see
 1. Log in to the MySQL service through the MySQL client.
 2. Unload all tables whose secondary engine is KOVAE. `t1` indicates the name of the target table. Change it based on actual requirements.
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >If multiple tables need to be unloaded, execute the SQL statement to unload the target tables one by one.
 
     ```sql

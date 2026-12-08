@@ -51,7 +51,7 @@ This document provides guidance based on specific environments. Before performin
 
 ## Release Package Integrity Check
 
-> ![](./public_sys-resources/icon_note.gif) **NOTE:**
+> ![](./public_sys-resources/icon-note.gif) **NOTE:**
 >
 > This section uses the integrity verification of the AArch64 release package for version 5.7.44 as an example. The procedure for verifying other versions is the same.
 
@@ -105,7 +105,7 @@ The following steps are applicable to both Percona-Server 5.7.44-53 and Percona-
     rpm -ivh BoostDB-Percona-8.0.43-34.aarch64.rpm
     ```
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >If dependency packages have been installed but the RPM-related check fails, run the following command to skip the dependency check (using `--nodeps`):
 >
     >```bash
@@ -155,7 +155,7 @@ The `libstdc++.so.6` version of the system is too early, and GLIBCXX_3.4.29 is m
 
 5. Restart MySQL in the same terminal session (to inherit the preceding environment variables).
 
-    >![](public_sys-resources/icon_note.gif) **NOTE:**
+    >![](public_sys-resources/icon-note.gif) **NOTE:**
     >The preceding configuration using `export` takes effect only for the current session. After the terminal is closed, the configuration does not take effect and the default `libstdc++.so.6` in the system is not modified.
 
 ## Security Check and Hardening<a name="EN-US_TOPIC_0000002518537816"></a>
