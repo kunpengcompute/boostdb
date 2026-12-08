@@ -1,5 +1,7 @@
 # BoostDB-Percona 安装指南
 
+本文档介绍BoostDB-Percona的安装流程，涵盖环境要求、发布包完整性校验、BoostDB-Percona特性安装与故障排除，适用于在鲲鹏服务器上部署BoostDB-Percona的用户。
+
 ## 简介
 
 ### BoostDB-Percona-5.7.44-53优化版
@@ -17,9 +19,9 @@ BoostDB-Percona-5.7.44-53.aarch64.rpm基于Percona-Server-5.7.44-53源码，结�
 - 优化InnoDB元组比较的性能
 - 优化MVCC读视图数据结构
 - 新增查询计划缓存功能
-- binlog空间预分配和复用
-- binlog拆锁优化
-- binlog gtid unordered_map替换
+- Binlog空间预分配和复用
+- Binlog拆锁优化
+- Binlog gtid unordered_map替换
 
 ### BoostDB-Percona-8.0.43-34优化版
 
@@ -28,8 +30,8 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 - 使用NEON指令集向量化处理字符集
 - 支持非对齐内存访问优化
 - 优化InnoDB元组比较的性能
-- binlog空间预分配
-- binlog拆锁优化
+- Binlog空间预分配
+- Binlog拆锁优化
 - Percona Thread Pool动态并发调度优化
 - MySQL redo文件复用优化
 - MySQL container aware优化
@@ -48,13 +50,13 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
 |项目|版本|获取地址|
 |--|--|--|
-|操作系统|openEuler 22.03 LTS SP4|[获取链接](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
-|Percona|Percona-Server 5.7.44-53|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-5.7.44-53-v3/BoostDB-Percona-5.7.44-53.aarch64.rpm)|
-|Percona|Percona-Server 8.0.43-34|[获取链接](https://gitcode.com/boostkit/boostdb/releases/download/MySQL-Percona-Server-8.0.43-34-v2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|
+|操作系统|openEuler 22.03 LTS SP4|[openEuler 22.03 LTS SP4系统镜像下载](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|Percona|Percona-Server 5.7.44-53|[BoostDB-Percona-5.7.44-53.aarch64.rpm下载](https://gitcode.com/boostkit/boostdb/releases/download/26.2/BoostDB-Percona-5.7.44-53.aarch64.rpm)|
+|Percona|Percona-Server 8.0.43-34|[BoostDB-Percona-8.0.43-34.aarch64.rpm下载](https://gitcode.com/boostkit/boostdb/releases/download/26.2/BoostDB-Percona-8.0.43-34.aarch64.rpm)|
 
 ## 发布包完整性校验
 
->![](./public_sys-resources/icon_note.gif) **说明：**
+>![](./public_sys-resources/icon-note.gif) **说明：**
 >本章节以AArch64架构的5.7.44发布包完整性校验为例，其他版本发布包完整性校验的操作方法相同。
 
 ### 简介
@@ -113,7 +115,7 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
     rpm -ivh BoostDB-Percona-8.0.43-34.aarch64.rpm
     ```
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >安装过程中，如果存在已安装依赖包但rpm相关检验不通过的情况，使用--nodeps跳过依赖检查，即执行如下命令。
 >
     >```bash
@@ -163,7 +165,7 @@ BoostDB-Percona-8.0.43-34.aarch64.rpm基于Percona-Server-8.0.43-34源码，结�
 
 5. 在同一终端会话中重新启动MySQL（需继承上述环境变量）。
 
-    >![](public_sys-resources/icon_note.gif) **说明：**
+    >![](public_sys-resources/icon-note.gif) **说明：**
     >上述export方式仅对当前会话生效，关闭终端后失效，不会修改系统默认libstdc++.so.6。
 
 ## 安全检查与加固<a name="ZH-CN_TOPIC_0000002518537816"></a>
