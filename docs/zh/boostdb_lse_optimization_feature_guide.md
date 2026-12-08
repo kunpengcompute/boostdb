@@ -53,7 +53,7 @@ BoostDB-Percona优化版本已默认集成该优化特性，无需单独获取�
 3. （可选）通过Sysbench测试可以得到使能本特性前后的性能提升效果，详细测试步骤请参见《[Sysbench 0.5&1.0 测试指导](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html)》。MySQL LSE优化特性可以使Sysbench 8U16G规格下256并发综合性能（只读、读写、只写）提升5%，优化前后对比效果如[图 3 MySQL LSE优化特性优化前后性能对比](#mysql-lse-rec-get-offsets-perf-compare)所示。
 
    **图 3** MySQL LSE优化特性优化前后性能对比<a name="fig937192253919"></a><a id="mysql-lse-rec-get-offsets-perf-compare"></a>
-   ![使能MySQL LSE优化特性前后的Sysbench综合性能柱状对比，使能后只读、读写、只写场景性能均明显提升](figures/mysql_lse_rec_get_offsets_perf_compare.png "MySQL-LSE优化特性优化前后性能对比")
+   ![使能MySQL LSE优化特性前后的Sysbench综合性能柱状对比，使能后只读、读写、只写场景性能均明显提升](figures/zh-cn_mysql_lse_perf_compare.png "MySQL-LSE优化特性优化前后性能对比")
 
 ## 安全检查与加固<a name="ZH-CN_TOPIC_0000002543538365"></a>
 
