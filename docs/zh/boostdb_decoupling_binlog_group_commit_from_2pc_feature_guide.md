@@ -27,12 +27,12 @@ MySQL 8.0使用Binlog作为事务协调器时，普通DML事务提交通常需�
 特性整体方案如[图1 MySQL Binlog组提交的两阶段提交解耦特性整体方案](#mysql-redo-flush-at-prepare-overall-solution)所示，主要涉及Server事务协调器、Binlog和InnoDB三个模块，并在崩溃恢复路径中完成事务状态补齐。
 
 **图1** MySQL Binlog组提交的两阶段提交解耦特性整体方案<a id="mysql-redo-flush-at-prepare-overall-solution"></a><br>
-![MySQL Binlog组提交的两阶段提交解耦特性整体方案](figures/mysql_redo_flush_at_prepare_overall_solution.svg "MySQL Binlog组提交的两阶段提交解耦特性整体方案")
+![MySQL Binlog组提交的两阶段提交解耦特性整体方案](figures/zh_cn_mysql_redo_flush_at_prepare_overall_solution.png "MySQL Binlog组提交的两阶段提交解耦特性整体方案")
 
 普通DML的提交路径如[图2 MySQL Binlog组提交的两阶段提交解耦提交流程](#mysql-binlog-2pc-decoupling-commit-flow)所示。启用延迟刷盘后，Binlog fsync成为事务返回前的主要持久化提交点。
 
 **图2** MySQL Binlog组提交的两阶段提交解耦提交流程<a id="mysql-binlog-2pc-decoupling-commit-flow"></a><br>
-![MySQL Binlog组提交的两阶段提交解耦提交流程](figures/mysql_redo_flush_at_prepare_commit_flow.svg "MySQL Binlog组提交的两阶段提交解耦提交流程")
+![MySQL Binlog组提交的两阶段提交解耦提交流程](figures/zh_cn_mysql_redo_flush_at_prepare_commit_flow.png "MySQL Binlog组提交的两阶段提交解耦提交流程")
 
 启用非`OFF`模式时，当前Binlog的Format_description_log_event会增加deferred redo标记，表示该文件可能包含预提交阶段延迟刷盘的普通DML事务。Binlog轮转前会强制将旧Binlog对应的redo同步落盘，避免崩溃恢复仅扫描最后一个in-use Binlog时遗漏事务。运行期将参数从`OFF`切换为非`OFF`模式时，系统会先确保当前Binlog带有该标记；切换为`OFF`后不再延迟新的InnoDB redolog预提交，已有Binlog标记在下一次自然轮转后退休。
 
@@ -41,7 +41,7 @@ MySQL 8.0使用Binlog作为事务协调器时，普通DML事务提交通常需�
 崩溃恢复的主要流程如[图3 MySQL Binlog组提交的两阶段提交解耦崩溃恢复流程](#mysql-binlog-2pc-decoupling-recovery-flow)所示。
 
 **图3** MySQL Binlog组提交的两阶段提交解耦崩溃恢复流程<a id="mysql-binlog-2pc-decoupling-recovery-flow"></a><br>
-![MySQL Binlog组提交的两阶段提交解耦崩溃恢复流程](figures/mysql_redo_flush_at_prepare_recovery_flow.svg "MySQL Binlog组提交的两阶段提交解耦崩溃恢复流程")
+![MySQL Binlog组提交的两阶段提交解耦崩溃恢复流程](figures/zh_cn_mysql_redo_flush_at_prepare_recovery_flow.png "MySQL Binlog组提交的两阶段提交解耦崩溃恢复流程")
 
 ## 环境要求<a name="ZH-CN_TOPIC_0000002606100005"></a>
 
@@ -138,7 +138,7 @@ BoostDB-Percona优化版本已默认集成MySQL Binlog组提交的两阶段提�
 通过Sysbench写场景测试可以得到使能本特性前后的性能提升效果。MySQL Binlog组提交的两阶段提交解耦特性可以使Percona-Server 8.0.43-34获得约7%的性能提升，优化前后对比如[图4 MySQL Binlog组提交的两阶段提交解耦特性前后性能对比](#mysql-redo-flush-at-prepare-perf-compare)所示。
 
 **图4** MySQL Binlog组提交的两阶段提交解耦特性前后性能对比<a id="mysql-redo-flush-at-prepare-perf-compare"></a><br>
-![MySQL Binlog组提交的两阶段提交解耦特性前后性能对比](figures/mysql_redo_flush_at_prepare_perf_compare.svg "MySQL Binlog组提交的两阶段提交解耦特性前后性能对比")
+![MySQL Binlog组提交的两阶段提交解耦特性前后性能对比](figures/zh_cn_mysql_redo_flush_at_prepare_perf_compare.png "MySQL Binlog组提交的两阶段提交解耦特性前后性能对比")
 
 ## 安全检查与加固<a name="ZH-CN_TOPIC_0000002606100008"></a>
 

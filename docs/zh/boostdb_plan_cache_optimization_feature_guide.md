@@ -86,14 +86,14 @@ BoostDB-Percona优化版本已默认集成MySQL Plan Cache特性，无需单独�
 MySQL Plan Cache特性可以使Percona-Server 8.0.43-34在Sysbench只读场景中获得约10%的性能提升，优化前后对比如[图2 MySQL Plan Cache特性优化前后性能对比](#mysql-plan-cache-perf-compare-8-0)所示。
 
 **图2** MySQL Plan Cache特性优化前后性能对比<a id="mysql-plan-cache-perf-compare-8-0"></a><br>
-![MySQL Plan Cache特性优化前后性能对比](figures/mysql_plan_cache_perf_compare.svg "MySQL Plan Cache特性优化前后性能对比")
+![MySQL Plan Cache特性优化前后性能对比](figures/zh_cn_mysql_plan_cache_perf_compare.png "MySQL Plan Cache特性优化前后性能对比")
 
 ### Percona-Server 5.7.44-53
 
 MySQL Plan Cache特性可以使Percona-Server 5.7.44-53在Sysbench只读场景中获得约5%的性能提升，优化前后对比如[图3 MySQL Plan Cache特性优化前后性能对比](#mysql-plan-cache-5-7-perf-compare)所示。
 
 **图3** MySQL Plan Cache特性优化前后性能对比<a id="mysql-plan-cache-5-7-perf-compare"></a><br>
-![MySQL Plan Cache特性优化前后性能对比](figures/mysql_plan_cache_perf_compare_5_7.svg "MySQL Plan Cache特性优化前后性能对比")
+![MySQL Plan Cache特性优化前后性能对比](figures/zh_cn_mysql_plan_cache_perf_compare_5_7.png "MySQL Plan Cache特性优化前后性能对比")
 
 ## 使用特性<a id="ZH-CN_TOPIC_0000002295815685"></a>
 
@@ -230,5 +230,4 @@ echo 2 >/proc/sys/kernel/randomize_va_space
 
 |文档版本|发布日期|修改说明|
 |--|--|--|
-|02|2026-12-30|第一次正式发布。<br>新增支持Percona Server 5.7.44-53。|
-|01|2026-06-30|第一次正式发布。|
+|01|2026-12-30|第一次正式发布。|
