@@ -579,5 +579,4 @@ mkdir -p /home/mysql_test /data
 
 | 文档版本 | 发布日期 | 修改说明 |
 | --- | --- | --- |
-| 01 | 2026-12-11 | 按快速入门模板重构文档；修正临时密码读取、服务就绪检查、备份目录结构和`MYSQL_PASSWORD`传递方式；补全AutoCFGO配置、最终二进制检查及相同条件下的性能对比步骤。 |
-| 02 | 2026-12-17 | 在openEuler 22.03 LTS-SP4 aarch64环境按本文完整实测后修订：调整「安装依赖和Sysbench」到「获取软件包」之前（干净系统无`git`/`wget`/`unzip`）；最小my.cnf补`max_connections`与`max_prepared_stmt_count`，避免AutoCFGO在`02-run-raw`因512线程`oltp_write_only`采样中断；Percona克隆改用`http.version=HTTP/1.1`并补充重试说明；端口检查改用`netstat`；补充`mariadb-devel`与`mysql-devel`二选一说明及`run.sh`硬编码路径说明。 |
+| 01 | 2026-12-30 | 第一次正式发布。 |
