@@ -8,7 +8,7 @@ A-FOT（automatic feedback-directed optimization tool）是面向openEuler GCC�
 
 本文使用固定目录`/home/mysql_test`保存源码、工具链、安装结果和运行日志，使用`/data/mysql`保存数据库文件。安装和测试命令均需root权限，请在同一root Bash会话中依次执行。
 
-> **注意：** 本示例会重建`/data/mysql`和`/data/mysql_sysbench_20x1000000`，A-FOT运行脚本还会停止残留的`mysqld`进程。请仅在无业务数据的独立测试环境执行，不要直接用于生产服务器。
+> **注意：** 本示例会重建`/data/mysql`和`/data/mysql_sysbench_20x1000000`、**覆盖`/etc/my.cnf`**，A-FOT运行脚本还会停止残留的`mysqld`进程（运行脚本以`pkill -x mysqld`清理，会终止本机所有`mysqld`）。请仅在无业务数据的独立测试环境执行，不要直接用于生产服务器。
 
 ### 环境检查
 
@@ -19,6 +19,8 @@ mkdir -p /home/mysql_test /data
 ```
 
 按下表检查环境，全部满足后再继续。
+
+表中的「残留数据库进程」依赖`pgrep`（`procps-ng`包）、「端口占用」依赖`netstat`（`net-tools`包），这两个包要到后面的「安装依赖和Sysbench」才会安装。干净系统上直接检查会报`command not found`，此时先执行`yum install -y procps-ng net-tools`再重新检查，不要据此判断端口或进程异常。
 
 | 检查项 | 执行命令 | 预期输出 | 失败处理 |
 | --- | --- | --- | --- |
