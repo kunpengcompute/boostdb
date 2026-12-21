@@ -1,5 +1,9 @@
 # MySQL Unaligned Memory Access Optimization Feature Guide
 
+<!-- md-trans-meta sourceCommit=ffc78b837f5d5242faf6cf0cfbc2a07544a743a2 translatedAt=2026-12-17T07:07:49.222Z pushedAt=2026-12-18T10:00:05.441Z nl=2 -->
+
+This document introduces the MySQL unaligned memory access optimization feature, covering the feature principles, environment requirements, installation and enabling procedure, and troubleshooting methods. It is intended for users who enable this feature on Kunpeng servers.
+
 ## Feature Description<a name="EN-US_TOPIC_0000002518697734"></a>
 
 ### Overview<a name="EN-US_TOPIC_0000002518537818"></a>
@@ -8,7 +12,7 @@ This document describes how to install and enable the unaligned memory access op
 
 The new Kunpeng 920 processor model supports unaligned memory access. Therefore, the unaligned memory access optimization policies implemented on the x86 architecture can be smoothly migrated to the Arm architecture. This further improves the overall system performance.
 
-With the combined use of record matching optimization, SIMD-based character set processing optimization, and unaligned memory access optimization, the performance of Percona-Server 5.7.44-53 with a container configuration of 8 vCPU and 16 GB memory is improved by about 10% in sysbench read-only test scenarios.
+With the combined use of record matching optimization, SIMD-based character set processing optimization, and unaligned memory access optimization, the performance of Percona-Server 5.7.44-53 with a container configuration of 8 vCPUs and 16 GB memory is improved by about 10% in sysbench read-only test scenarios.
 
 ### Principles<a name="EN-US_TOPIC_0000002550177569"></a>
 
@@ -22,7 +26,7 @@ This document provides guidance based on specific environments. Before performin
 
 **Table 1** Hardware requirement<a id="hardware-requirement"></a>
 
-|Item|Specifications|
+|Item|Specification|
 |--|--|
 |CPU|New Kunpeng 920 processor model or Kunpeng 950 processor|
 
@@ -30,7 +34,7 @@ This document provides guidance based on specific environments. Before performin
 
 |Item|Version|How to Obtain|
 |--|--|--|
-|OS|openEuler 22.03 LTS SP4|[Link](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
+|OS|openEuler 22.03 LTS SP4|[openEuler 22.03 LTS SP4 installation image download](https://repo.huaweicloud.com/openeuler/openEuler-22.03-LTS-SP4/ISO/aarch64/openEuler-22.03-LTS-SP4-everything-aarch64-dvd.iso)|
 |Percona|Percona-Server 5.7.44-53|For details, see [BoostDB-Percona Installation Guide](./boostdb-percona-install.md).|
 |Percona|Percona-Server 8.0.43-34|For details, see [BoostDB-Percona Installation Guide](./boostdb-percona-install.md).|
 
@@ -46,8 +50,9 @@ The following uses Percona-Server 8.0.43-34 as an example to describe how to ins
 
 3. (Optional) Perform the sysbench test to compare the performance before and after the unaligned memory access optimization feature is enabled. For details about the test procedure, see [Sysbench 0.5 & 1.0 Test Guide](https://www.hikunpeng.com/document/detail/en/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html).<br>With the combined use of record matching optimization, SIMD-based character set processing optimization, and unaligned memory access optimization, the performance can be improved by about 10% in sysbench read-only test scenarios. [**Figure 1**](#performance-comparison-before-and-after-optimization-with-the-three-features) shows the performance comparison before and after the optimization.
 
-    **Figure 1** Performance comparison before and after optimization with the three features<a name="fig937192253919"></a><a id="performance-comparison-before-and-after-optimization-with-the-three-features"></a><br>
-    ![](figures/performance_comparison_computing_path.png "Performance comparison before and after unaligned memory access optimization")
+    **Figure 1** Performance comparison before and after optimization with the three features<a name="fig937192253919"></a><a id="performance-comparison-before-and-after-optimization-with-the-three-features"></a>
+
+    ![Bar chart comparing performance before and after optimization with the three features combined in sysbench read-only scenarios, showing significantly higher performance after the features are enabled](figures/performance_comparison_computing_path.png "Performance comparison before and after the unaligned memory access optimization feature is enabled")
 
 ## Troubleshooting<a name="EN-US_TOPIC_0000002550137571"></a>
 
@@ -99,4 +104,10 @@ Address space layout randomization (ASLR) is a security technology against buffe
 echo 2 >/proc/sys/kernel/randomize_va_space
 ```
 
-![](figures/en-us_image_0000002518697736.png)
+![Verification result screenshot of kernel parameter configuration after ASLR is enabled](figures/en-us_image_0000002518697736.png)
+
+## Change History
+
+|Version | Date | Description |
+| --------| -------- | -------- |
+|01| 2025-12-30 | This is the first official release. |
