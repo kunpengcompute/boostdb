@@ -431,7 +431,7 @@ None
 
 |Document Name|Description|Delivery Method|
 |--|--|--|
-|MySQL Binlog Preallocation Optimization Feature Guide|Describes the environment requirements and provides guidance on enabling the MySQL Binlog preallocation optimization feature.|Open-source repository|
+|MySQL Binlog Pre-Allocation Feature Guide|Describes the environment requirements and provides guidance on enabling the MySQL Binlog preallocation optimization feature.|Open-source repository|
 |MySQL Binlog Lock Splitting Optimization Feature Guide|Describes the environment requirements and provides guidance on enabling the MySQL Binlog lock splitting optimization feature.|Open-source repository|
 |MySQL Binlog writeset_history Data Structure Optimization Feature Guide|Describes the environment requirements and provides guidance on enabling the MySQL Binlog writeset_history data structure optimization feature.|Open-source repository|
 |MySQL Record Matching Optimization Feature Guide|Describes the environment requirements and provides guidance on enabling the MySQL record matching optimization feature.|Open-source repository|
