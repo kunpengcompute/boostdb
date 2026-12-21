@@ -2,7 +2,7 @@
 
 <!-- md-trans-meta sourceCommit=ffc78b837f5d5242faf6cf0cfbc2a07544a743a2 translatedAt=2026-12-17T07:07:49.222Z pushedAt=2026-12-18T10:00:05.441Z nl=2 -->
 
-This document introduces the MySQL unaligned memory access optimization feature, covering the feature principles, environment requirements, installation and enabling procedure, and troubleshooting methods. It is intended for users who enable this feature on Kunpeng servers.
+This document introduces the MySQL unaligned memory access optimization feature, covering the feature principles, environment requirements, installation and enabling procedure. It is intended for users who enable this feature on Kunpeng servers.
 
 ## Feature Description<a name="EN-US_TOPIC_0000002518697734"></a>
 
@@ -53,48 +53,6 @@ The following uses Percona-Server 8.0.43-34 as an example to describe how to ins
     **Figure 1** Performance comparison before and after optimization with the three features<a name="fig937192253919"></a><a id="performance-comparison-before-and-after-optimization-with-the-three-features"></a>
 
     ![Bar chart comparing performance before and after optimization with the three features combined in sysbench read-only scenarios, showing significantly higher performance after the features are enabled](figures/performance_comparison_computing_path.png "Performance comparison before and after the unaligned memory access optimization feature is enabled")
-
-## Troubleshooting<a name="EN-US_TOPIC_0000002550137571"></a>
-
-### "version `GLIBCXX_3.4.29' not found" Is Displayed During MySQL Startup<a name="EN-US_TOPIC_0000002550137567"></a>
-
-**Symptom<a name="section642124153116"></a>**
-
-The error message "/usr/local/mysql/bin/mysqld: /usr/local/mysql/bin/mysqld: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.29' not found (required by /usr/local/mysql/bin/mysqld)" is displayed during MySQL startup.
-
-**Key Process and Cause Analysis<a name="section145813300553"></a>**
-
-The `libstdc++.so.6` version of the system is too early, and GLIBCXX_3.4.29 is missing.
-
-**Conclusion and Solution<a name="section164566494716"></a>**
-
-1. Download GCC 12.3.1 (GCC for openEuler 3.0.3).
-
-    ```bash
-    cd /home
-    wget https://mirrors.huaweicloud.com/kunpeng/archive/compiler/kunpeng_gcc/gcc-12.3.1-2024.12-aarch64-linux.tar.gz
-    ```
-
-2. Decompress the installation package.
-
-    ```bash
-    tar zxvf gcc-12.3.1-2024.12-aarch64-linux.tar.gz
-    ```
-
-3. Back up `libstdc++.so.6` of the current system and create a symbolic link for a later version of `libstdc++.so.6`.
-
-    ```bash
-    mv /usr/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6.bak
-    ln -s /home/gcc-12.3.1-2024.12-aarch64-linux/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6
-    ```
-
-4. Check the current library version. If any output is displayed, the requirement is met.
-
-    ```bash
-    strings /usr/lib64/libstdc++.so.6 | grep GLIBCXX_3.4.29
-    ```
-
-5. Restart MySQL.
 
 ## Security Check and Hardening<a name="EN-US_TOPIC_0000002518537816"></a>
 

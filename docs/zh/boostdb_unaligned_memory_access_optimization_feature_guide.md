@@ -1,6 +1,6 @@
 # MySQL非对齐内存访问优化 特性指南
 
-本文档介绍MySQL非对齐内存访问优化特性，涵盖特性原理、环境要求、安装和使能步骤与故障排除方法，适用于在鲲鹏服务器上使能该特性的用户。
+本文档介绍MySQL非对齐内存访问优化特性，涵盖特性原理、环境要求、安装和使能步骤，适用于在鲲鹏服务器上使能该特性的用户。
 
 ## 特性描述<a name="ZH-CN_TOPIC_0000002518697734"></a>
 
@@ -51,48 +51,6 @@ BoostDB-Percona优化版本已默认集成该优化特性，无需单独获取�
     **图 1** 三特性叠加优化前后性能对比<a name="fig937192253919"></a><a id="计算路径优化特性优化前后性能对比"></a>
 
     ![Sysbench只读场景三特性叠加优化前后性能柱状对比，使能后性能明显高于使能前](figures/计算路径优化特性优化前后性能对比.png "非对齐内存访问优化特性优化前后性能对比")
-
-## 故障排除<a name="ZH-CN_TOPIC_0000002550137571"></a>
-
-### 启动MySQL时报version `GLIBCXX_3.4.29' not found的解决方法<a name="ZH-CN_TOPIC_0000002550137567"></a>
-
-**问题现象描述<a name="section642124153116"></a>**
-
-启动MySQL时报错：/usr/local/mysql/bin/mysqld: /usr/local/mysql/bin/mysqld: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.29' not found (required by /usr/local/mysql/bin/mysqld)。
-
-**关键过程、根本原因分析<a name="section145813300553"></a>**
-
-系统libstdc++.so.6版本低，缺少GLIBCXX_3.4.29。
-
-**结论、解决方案及效果<a name="section164566494716"></a>**
-
-1. 下载gcc 12.3.1（GCC for openEuler 3.0.3）。
-
-    ```bash
-    cd /home
-    wget https://mirrors.huaweicloud.com/kunpeng/archive/compiler/kunpeng_gcc/gcc-12.3.1-2024.12-aarch64-linux.tar.gz
-    ```
-
-2. 执行以下命令解压。
-
-    ```bash
-    tar zxvf gcc-12.3.1-2024.12-aarch64-linux.tar.gz
-    ```
-
-3. 备份当前系统的libstdc++.so.6，创建高版本libstdc++.so.6软链接。
-
-    ```bash
-    mv /usr/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6.bak
-    ln -s /home/gcc-12.3.1-2024.12-aarch64-linux/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6
-    ```
-
-4. 检查当前库版本，若有输出，则说明已满足需求。
-
-    ```bash
-    strings /usr/lib64/libstdc++.so.6 | grep GLIBCXX_3.4.29
-    ```
-
-5. 重新启动MySQL。
 
 ## 安全检查与加固<a name="ZH-CN_TOPIC_0000002518537816"></a>
 
