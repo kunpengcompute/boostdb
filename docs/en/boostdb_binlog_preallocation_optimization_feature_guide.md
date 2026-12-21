@@ -2,7 +2,7 @@
 
 <!-- md-trans-meta sourceCommit=ffc78b837f5d5242faf6cf0cfbc2a07544a743a2 translatedAt=2026-12-17T07:01:55.898Z pushedAt=2026-12-18T10:00:01.804Z nl=2 -->
 
-This document describes the principle, environment requirements, installation and enabling steps, and troubleshooting methods of the MySQL binlog pre-allocation feature. It is intended for users who install and enable this feature on Kunpeng servers.
+This document describes the principle, environment requirements, installation and enabling steps of the MySQL binlog pre-allocation feature. It is intended for users who install and enable this feature on Kunpeng servers.
 
 ## Feature Description<a name="EN-US_TOPIC_0000002518537838"></a>
 
