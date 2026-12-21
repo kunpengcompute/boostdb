@@ -20,7 +20,7 @@ MySQL 8.0使用Binlog作为事务协调器时，普通DML事务提交通常需�
 - `WRITE_ONLY`：执行redo write，将redo写入操作系统页缓存，但不执行fsync。
 - `DEFERRED`：跳过前台redo write，由后台线程处理redo刷盘。
 
-普通DML事务进入延迟路径前，需要满足Binlog事务协调器、`sync_Binlog=1`、`innodb_flush_log_at_trx_commit=1`、`gtid_mode=ON`以及InnoDB为唯一支持持久化GTID的两阶段数据引擎等条件。条件不满足时，事务自动回退到原有redo write和fsync流程。
+普通DML事务进入延迟路径前，需要满足Binlog事务协调器、`sync_binlog=1`、`innodb_flush_log_at_trx_commit=1`、`gtid_mode=ON`以及InnoDB为唯一支持持久化GTID的两阶段数据引擎等条件。条件不满足时，事务自动回退到原有redo write和fsync流程。
 
 为避免恢复时重复执行非幂等操作，DDL事务、atomic DDL、外部XA以及其他需要同步持久化元数据的事务不进入延迟路径，始终强制执行redo write和fsync。
 
@@ -78,8 +78,8 @@ BoostDB-Percona优化版本已默认集成MySQL Binlog组提交的两阶段提�
    [mysqld]
    server_id=1
    log_bin=mysql-bin
-   Binlog_format=ROW
-   sync_Binlog=1
+   binlog_format=ROW
+   sync_binlog=1
    gtid_mode=ON
    enforce_gtid_consistency=ON
    innodb_flush_log_at_trx_commit=1

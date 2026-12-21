@@ -22,7 +22,7 @@ This feature adds a global parameter `innodb_redo_flush_at_prepare` to control t
 - `WRITE_ONLY`: Performs the redo write, which writes redo into the OS page cache, but does not perform fsync.
 - `DEFERRED`: Skips the foreground redo write and enables a background thread to handle redo flushing.
 
-Before a normal DML transaction enters the deferred path, the following conditions must be satisfied: binlog transaction coordinator being used, `sync_Binlog=1`, `innodb_flush_log_at_trx_commit=1`, `gtid_mode=ON`, and InnoDB being the only two-phase data engine that supports persistent GTIDs. When the conditions are not satisfied, the transaction automatically falls back to the original redo write and fsync process.
+Before a normal DML transaction enters the deferred path, the following conditions must be satisfied: binlog transaction coordinator being used, `sync_binlog=1`, `innodb_flush_log_at_trx_commit=1`, `gtid_mode=ON`, and InnoDB being the only two-phase data engine that supports persistent GTIDs. When the conditions are not satisfied, the transaction automatically falls back to the original redo write and fsync process.
 
 To avoid re-executing non-idempotent operations during recovery, atomic DDL statements, external XA, and other transactions that require synchronous metadata persistence do not enter the deferred path and always force redo write and fsync.
 
@@ -80,8 +80,8 @@ Install the optimized BoostDB-Percona version as instructed in [BoostDB-Percona 
    [mysqld]
    server_id=1
    log_bin=mysql-bin
-   Binlog_format=ROW
-   sync_Binlog=1
+   binlog_format=ROW
+   sync_binlog=1
    gtid_mode=ON
    enforce_gtid_consistency=ON
    innodb_flush_log_at_trx_commit=1
