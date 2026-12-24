@@ -458,6 +458,9 @@ mkdir -p /home/mysql_test /data
     | `build_mode=Wrapper` | 通过编译器Wrapper注入各阶段编译选项。 |
 
 3. 启动优化。A-FOT会多次重新构建并运行`mysqld`，请保持当前Shell和`MYSQL_PASSWORD`环境变量不变。
+   >![](public_sys-resources/icon-note.gif) **说明：** 
+   >
+   >A-FOT的AutoCFGO流程约2小时14分钟（含4次构建和4次Sysbench采样，每次采样固定约14分钟）。网络较慢或机器核数较少时总耗时会明显增加。
 
     ```bash
     cd /home/mysql_test/A-FOT
