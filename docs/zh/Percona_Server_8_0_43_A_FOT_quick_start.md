@@ -1,4 +1,4 @@
-# Percona Server 8.0.43 A-FOT快速入门
+# 快速入门：MySQL A-FOT特性
 
 ## 介绍
 
