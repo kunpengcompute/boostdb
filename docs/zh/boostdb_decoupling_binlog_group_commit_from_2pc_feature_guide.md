@@ -57,7 +57,7 @@ MySQL 8.0使用Binlog作为事务协调器时，普通DML事务提交通常需�
 
 |项目|名称|
 |--|--|
-|操作系统|[openEuler镜像仓库（华为云）](https://repo.huaweicloud.com/openeuler/)|
+| 操作系统 | [openEuler 24.03 LTS SP3](https://repo.huaweicloud.com/openeuler/openEuler-24.03-LTS-SP3/ISO/aarch64/openEuler-24.03-LTS-SP3-everything-aarch64-dvd.iso) |
 |Percona|Percona Server 8.0.43-34（请参见《[BoostDB-Percona 安装指南](./boostdb-percona-install.md)》）|
 
 ## 安装和使用特性<a name="ZH-CN_TOPIC_0000002606100006"></a>
@@ -123,7 +123,7 @@ BoostDB-Percona优化版本已默认集成MySQL Binlog组提交的两阶段提�
    SET GLOBAL innodb_redo_flush_at_prepare = DEFERRED;
    ```
 
-   从`OFF`切换为非`OFF`模式时，系统可能先轮转Binlog，以保证当前Binlog携带deferred redo标记。
+   从`OFF`切换为非`OFF`模式时，如果当前Binlog的Format_description_log_event不包含deferred redo标记，则会轮转Binlog，以保证当前Binlog携带deferred redo标记的同时缩小故障恢复时Binlog的扫描范围。
 
 5. 如需关闭该特性，可执行如下命令。
 
@@ -135,7 +135,9 @@ BoostDB-Percona优化版本已默认集成MySQL Binlog组提交的两阶段提�
 
 ## 性能收益
 
-通过Sysbench写场景测试可以得到使能本特性前后的性能提升效果。MySQL Binlog组提交的两阶段提交解耦特性可以使Percona-Server 8.0.43-34获得约7%的性能提升，优化前后对比如[图4 MySQL Binlog组提交的两阶段提交解耦特性前后性能对比](#mysql-redo-flush-at-prepare-perf-compare)所示。
+通过Sysbench测试可以得到使能本特性前后的性能提升效果，详细测试步骤请参见《[Sysbench 0.5&1.0测试指导](https://www.hikunpeng.com/document/detail/zh/kunpengdbs/testguide/tstg/kunpengsysbench_02_0001.html)》。
+
+MySQL Binlog组提交的两阶段提交解耦特性可以使Percona-Server 8.0.43-34在Sysbench只写场景获得约7%的性能提升，优化前后对比如[图4 MySQL Binlog组提交的两阶段提交解耦特性前后性能对比](#mysql-redo-flush-at-prepare-perf-compare)所示。
 
 **图4** MySQL Binlog组提交的两阶段提交解耦特性前后性能对比<a id="mysql-redo-flush-at-prepare-perf-compare"></a><br>
 ![MySQL Binlog组提交的两阶段提交解耦特性前后性能对比](figures/zh_cn_mysql_redo_flush_at_prepare_perf_compare.png "MySQL Binlog组提交的两阶段提交解耦特性前后性能对比")
