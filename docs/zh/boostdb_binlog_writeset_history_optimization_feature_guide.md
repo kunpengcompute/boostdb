@@ -1,10 +1,10 @@
 # MySQL Binlog writeset_history数据结构优化 特性指南
 
+本文主要介绍如何在鲲鹏服务器上安装和使能Binlog writeset_history数据结构优化特性。
+
 ## 特性描述<a name="ZH-CN_TOPIC_0000002518537838"></a>
 
 ### 简介<a name="ZH-CN_TOPIC_0000002518537840"></a>
-
-本文主要介绍如何在鲲鹏服务器上安装和使能Binlog writeset_history数据结构优化特性。
 
 MySQL的二进制日志（Binlog）是记录所有数据库数据变更操作（如INSERT、UPDATE、DELETE）的日志文件，主要用于数据复制和恢复。开启Binlog后，为了保证Redo log和Binlog的数据一致性，MySQL使用了二阶段提交，由Binlog作为事务的协调者。而引入"二阶段提交"使得Binlog成为了性能瓶颈，针对此问题鲲鹏BoostKit提供了Binlog预分配、Binlog拆锁优化和Binlog writeset_history数据结构优化三个特性来提高系统性能。通过以上三个特性叠加，，Percona-Server 5.7.44-53在8C16G容器规格下Sysbench只写场景测试可获得13%的性能提升。本文以Percona-Server为例介绍如何在鲲鹏服务器上使用Binlog writeset_history数据结构优化特性。
 
